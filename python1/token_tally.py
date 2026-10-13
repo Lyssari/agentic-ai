@@ -9,10 +9,6 @@ def main():
     #         print one row: words and tokens, right-aligned, with commas
     print(f"{'words':>8}{'tokens':>8}")
 
-    words = 100
-    tokens = words * 4 // 3
-
-    print(f"{words:>8}{tokens:>8}")
 
     for words in range(100, 1001, 100):
         tokens = words * 4 // 3
@@ -79,7 +75,7 @@ def main():
         else:
             print (f"{turn:>4}\t {sent:>5}")
 
-        history += 200 + 400 # user message/question + AI response/reply
+        history += 200 + 400 # user message/question + AI response/reply - comes last to update after printing and not counted twice
 
     print()
 
