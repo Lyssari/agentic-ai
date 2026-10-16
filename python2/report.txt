@@ -1,0 +1,5 @@
+file              lines  words  chars  tokens
+sample.txt            5     32    197      42
+hello.py              9      9     88      12
+token_tally.py      113    508   3972     677
+TOTAL                                     731
