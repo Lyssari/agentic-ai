@@ -1,7 +1,7 @@
 # AGENTS.md — chat-web
 
 ## Purpose
-This program measures the length of a message that the user provides and returns the message along with the character length of the input and says what Ollama models are installed and returns their names
+This program measures the length of a message that the user provides and returns the message along with the character length of the input and says what Ollama models are installed and returns their names.
 
 ## Stack
 Python 3, FastAPI, uvicorn.

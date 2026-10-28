@@ -36,12 +36,12 @@ Done When: can be checked in /docs, {"message": "hi"}	200, {"message": "hi", "le
 - Next time: Add rules to AGENTS.md
 
 ## 2026-10-28 — Third Route - Installed Ollama Models
--First prompt: Goal: Add new fastAPI route GET /models to main.py that gets installed model names from Ollama's http://localhost:11434/api/tags
+- First prompt: Goal: Add new fastAPI route GET /models to main.py that gets installed model names from Ollama's http://localhost:11434/api/tags
 Constraints: Return {"models": ["llama3.2:3b", ...]} with model names only. If Ollama is unavailable, return HTTP 503 with clear message ("Can't reach Ollama. Is it running?") not a crash or a 500. Do not break existing routes.
 Done When: GET /models returns installed model names when Ollama is running, returns 503 when stoppped & app still starts with existing routes working.
--Turns: 1 New thread: yes
-Approvals: approved 0 commands, denied 0
+- Turns: 1 · New thread: yes
+- Approvals: approved 0 commands, denied 0
 - I checked: It starts with uvicorn main:app --reload, browser check at http://127.0.0.1:8000/models shows {"models":["llama3.2:3b"]}. With Ollama quit, browser shows {"detail":"Can't reach Ollama. Is it running?"}
--Context left at end: Added GET /models in [main.py (line 20)](/D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/main.py:20). It returns model names from Ollama’s tags endpoint, and maps connection or response errors to HTTP 503 with the requested message. Existing /health and /echo routes are unchanged. 
+- Context left at end:  Added GET /models in [main.py (line 20)](/D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/main.py:20). It returns model names from Ollama’s tags endpoint, and maps connection or response errors to HTTP 503 with the requested message. Existing /health and /echo routes are unchanged. 
 The syntax check passed. I couldn’t run the app or exercise the endpoint because FastAPI isn’t installed in the current Python environment.
--Next time: I should open a new visual code in chat-web and pip install -r requirements.txt
+- Next time: I should open a new visual code in chat-web and pip install -r requirements.txt
