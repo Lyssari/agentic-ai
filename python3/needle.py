@@ -16,6 +16,7 @@ def build_prompt(filler_words):
 
 
 def ask(prompt):
+    """Send a prompt to the model and return the answer text and token count."""
     # added options that increased num_ctx to 16384 for a larger context window / all are True now for up to 10,000 filler words
     response = requests.post(URL, json={"model": MODEL, "prompt": prompt, "stream": False, "options": {"num_ctx": 16384}})
     data = response.json()
