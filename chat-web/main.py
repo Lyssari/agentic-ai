@@ -1,16 +1,28 @@
 import json
 from http.client import HTTPException as HTTPProtocolError
+from typing import Literal
 from urllib.error import URLError
 from urllib.request import urlopen
 
+import requests
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 
 
 class EchoRequest(BaseModel):
     message: str
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant", "system"]
+    content: str
+
+
+class ChatRequest(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1)
+    model: str = "llama3.2:3b"
 
 
 @app.get("/health")
@@ -46,3 +58,49 @@ def models():
 @app.post("/echo")
 def echo(request: EchoRequest):
     return {"message": request.message, "length": len(request.message)}
+
+
+@app.post("/chat")
+def chat(request: ChatRequest):
+    try:
+        response = requests.post(
+            "http://localhost:11434/api/chat",
+            json={
+                "model": request.model,
+                "messages": [message.model_dump() for message in request.messages],
+                "stream": False,
+            },
+            timeout=120,
+        )
+    except (requests.ConnectionError, requests.Timeout):
+        raise HTTPException(
+            status_code=503,
+            detail="Can't reach Ollama. Is it running?",
+        )
+
+    try:
+        result = response.json()
+    except ValueError:
+        result = {}
+
+    if response.status_code >= 400 or (
+        isinstance(result, dict) and "error" in result
+    ):
+        error = (
+            result.get("error")
+            if isinstance(result, dict)
+            else None
+        ) or response.text or "Unknown Ollama error"
+        raise HTTPException(status_code=502, detail=f"Ollama error: {error}")
+
+    try:
+        if not isinstance(result, dict):
+            raise TypeError
+        reply = result["message"]["content"]
+        model = result["model"]
+        if not isinstance(reply, str) or not isinstance(model, str):
+            raise TypeError
+    except (KeyError, TypeError):
+        raise HTTPException(status_code=502, detail="Ollama error: invalid response")
+
+    return {"reply": reply, "model": model}
