@@ -45,3 +45,21 @@ Done When: GET /models returns installed model names when Ollama is running, ret
 - Context left at end:  Added GET /models in [main.py (line 20)](/D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/main.py:20). It returns model names from Ollama’s tags endpoint, and maps connection or response errors to HTTP 503 with the requested message. Existing /health and /echo routes are unchanged. 
 The syntax check passed. I couldn’t run the app or exercise the endpoint because FastAPI isn’t installed in the current Python environment.
 - Next time: I should open a new visual code in chat-web and pip install -r requirements.txt
+
+## 2026-11-02 — Fourth Route - POST /chat (Codex)
+- Branch: codex-chat
+- First prompt: Goal: Implement POST /chat as described in docs/chat-spec.md. Follow AGENTS.md. When you finish, list every file you changed and why. Don't commit.
+- Turns: 1 · New thread: yes
+- Approvals: approved 0 commands, denied 0
+- I checked: Installed requirements with pip install -r requirements.txt, started app with uvicorn main:app --reload, and tested successful chat requests, conversation history, validation of empty message lists, invalid model names, and Ollama unavailable scenarios. Existing /health, /echo, and /models routes continued working.
+- Context left at end:  Implemented POST /chat with validation requiring at least one message, default model llama3.2:3b, non-streaming requests to Ollama, HTTP 503 for connection failures, and HTTP 502 for Ollama errors. Modified main.py, requirements.txt, and README.md. Verified OpenAPI/docs, validation behavior, mocked success and failure paths, and existing routes. No commit was made.
+- Next time: I should spend more time evaluating what was added to the code to understand better
+
+## 2026-11-02 — Fourth Route - POST /chat (VS-Code Chat)
+- Branch: vscode-chat
+- First prompt: Goal: Implement POST /chat as described in docs/chat-spec.md. Follow AGENTS.md. When you finish, list every file you changed and why. Don't commit.
+- Turns: 8 · New thread: yes
+- Approvals: approved 4 actions, denied 0 (Create Virtual Environment, ad-hoc Python checks ×3, run pwsh command)
+- I checked: Installed requirements with pip install -r requirements.txt, started app with uvicorn main:app --reload, and tested successful chat requests, conversation history, validation of empty message lists, invalid model names, and Ollama unavailable scenarios. Verified app startup and /docs availability. Existing routes remained functional.
+- Context left at end:  Implemented POST /chat using the default model llama3.2:3b, non-empty message validation, non-streaming Ollama requests, and required 503/502 error handling. Modified main.py and requirements.txt. Performed mocked validation, success, and error testing. Pylance reported no errors and Uvicorn started successfully. Browser rendering of /docs was not confirmed because the browser check was skipped.
+- Next time: I should spend more time evaluating what was added to the code to understand better.

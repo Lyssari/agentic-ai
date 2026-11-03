@@ -16,6 +16,8 @@ Test bench: http://127.0.0.1:8000/docs
 - Keep changes small: one feature per request.
 - Explain every change in plain language when you finish.
 - Verify that changes or additions work correctly before marking a task complete.
+- Verify that existing routes continue working when adding new functionality.
+- Read AGENTS.md and any referenced project documentation before making code changes.
 
 ## Done means
 - Application has been tested in /docs 
