@@ -98,32 +98,22 @@ with the same spec and prompt but worked differently.  The differences seem to b
 
 ## Part D - The Landscape, with Sources
 
-Harness					Interface								Price per Person 															Limitations																																																				My Data
-codex					Terminal, IDE, Web/desktop, Automation	$0-$100	(Free, Go $8/month, Plus $20/month & Pro $100/month)				Standard workspace sandbox limits writes and disables network access; least-privilege permission profiles are beta. Limits vary by plan. Local messages and cloud chats share usage allowance.							For consumer, must opt out if don't want data used. Business, Enterprise, Edu, and API data are not used for training by default.
-GitHub Copilot			IDE extensions, CLI, Chat, GitHub.com	$0-$100	(Free, Pro $10/month, Pro+ $39/month & Max $100/month)				A Copilot plan or compatible custom provider configuration is required.  Uses GitHub AI Credits. Free includes 2,000 completions/month and limited chat/agent usage. Paid plans include monthly AI credit allowances.	For Free, Pro, Pro+ and Max, must opt out if don't want data used to train models. Business and Enterprise customer data not used for training by default. 
-Claude Code				Terminal/IDE/Desktop/Web				$0-$200 (Free, Pro $17/month, Max $100/month & Ultra $200/month)			Local CLI is host-first: OS sandboxing is diabled by default. Usage limited in 5-hour and weekly windows. Limits depend on plan level and model usage.																	For consumer, can choose if sessions are used to improve models. Commercial products, Team, Enterprise, and API data are not used for training by default.
-Gemini CLI				Terminal, IDE, Automation				$0-$99.99 (Free, Plus $4.99/month, Pro $19.99/month & Ultra	$99.99/month)	Consumer accounts served by Antigravity CLI; Gemini remains supported for enterprise and paid API access. Free up to 1,000 requests/day. Pro up to 1,500 requests/day & Ultra up to 2,000 daily.						Must configure settings for how it can use data. Uses publicly available information to help train Google’s AI models.
+|Harness | Interface | Price per Person | Limitations	| My Data |
+|--------|-----------|------------------|-------------|---------|
+|codex | Terminal, IDE, Web/desktop, Automation	| $0-$100	(Free, Go $8/month, Plus $20/month & Pro $100/month) | Standard workspace sandbox limits writes and disables network access; least-privilege permission profiles are beta. Limits vary by plan. Local messages and cloud chats share usage allowance. | For consumer, must opt out if don't want data used. Business, Enterprise, Edu, and API data are not used for training by default. (https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/), checked 11/3/2026. |
+|GitHub Copilot | IDE extensions, CLI, Chat, GitHub.com |	$0-$100	(Free, Pro $10/month, Pro+ $39/month & Max $100/month) | A Copilot plan or compatible custom provider configuration is required.  Uses GitHub AI Credits. Free includes 2,000 completions/month and limited chat/agent usage. Paid plans include monthly AI credit allowances. (https://github.com/features/copilot/plans), checked 11/3/2026. | session data synced to GitHub. (https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data), checked 11/4/2026. | 
+|Claude Code | Terminal/IDE/Desktop/Web | $0-$200 (Free, Pro $17/month, Max $100/month & Ultra $200/month) (https://claude.com/pricing), checked 11/3/2026 | Local CLI is host-first: OS sandboxing is diabled by default. Usage limited in 5-hour and weekly windows. Limits depend on plan level and model usage.	| For consumer, can choose if sessions are used to improve models. Commercial products, Team, Enterprise, and API data are not used for training by default. (https://code.claude.com/docs/en/data-usage), checked 11/3/2026. |
+|Gemini CLI | Terminal, IDE, Automation	| $0-$99.99 (Free, Plus $4.99/month, Pro $19.99/month & Ultra	$99.99/month) (https://gemini.google/subscriptions/), checked 11/3/2026.	| Consumer accounts served by Antigravity CLI; Gemini remains supported for enterprise and paid API access. Free up to 1,000 requests/day. Pro up to 1,500 requests/day & Ultra up to 2,000 daily. | Must configure settings for how it can use data. Uses publicly available information to help train Google’s AI models. (https://support.google.com/gemini/answer/13594961#pn_data_usage), checked 11/3/2026. (https://policies.google.com/privacy), checked 11/3/2026. |
 
-Sources (checked 11/3/2026):
-- https://github.com/features/copilot/plans
-- https://claude.com/pricing
-- https://geminicli.com/plans/
-- https://gemini.google/subscriptions/
-- https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/
-- https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/
-- https://code.claude.com/docs/en/data-usage
-- https://support.google.com/gemini/answer/13594961#pn_data_usage
-- https://policies.google.com/privacy
-
-Benchmark Claim Analysis:
-Vendor: Claude
-Claim: Claude 3.5 Sonnet sets new industry benchmarks for graduate-level reasoning (GPQA), undergraduate-level knowledge (MMLU), and coding proficiency (HumanEval).  In an internal agentic coding evaluation, Claude 3.5 Sonnet solved 64% of problems, outperforming Claude 3 Opus which solved 38%.
-Source: https://www.anthropic.com/news/claude-3-5-sonnet & https://www.humaneval.org/
+**Benchmark Claim Analysis:**
+- Vendor: Claude
+- Claim: Claude 3.5 Sonnet sets new industry benchmarks for graduate-level reasoning (GPQA), undergraduate-level knowledge (MMLU), and coding proficiency (HumanEval).  In an internal agentic coding evaluation, Claude 3.5 Sonnet solved 64% of problems, outperforming Claude 3 Opus which solved 38%.
+- Source: https://www.anthropic.com/news/claude-3-5-sonnet 
 	
-1. Who ran it: HumanEval (they rank models by blind human preference on real tasks) / Reported by anthropic on their Claude 3.5 Sonnet announcement page
-2. Which version of the test? It didn't disclose the test version
-3. What settings? It didn't disclose the setting
-4. How close is it to the ceiling? Scores 92% on HumanEval just 8% below the ceiling of 100% 
+1. Who ran it: Reported by anthropic on their Claude 3.5 Sonnet announcement page. HumanEval itself was originally created by OpenAI.
+2. Which version of the test? OpenAi's 2021 coding test: 164 Python problems checked by unit tests.
+3. What settings? Anthropic reported the score but did not disclose the benchmark settings used.
+4. How close is it to the ceiling? Scores 92% on HumanEval just 8% below the ceiling of 100%. It's nearly maxed out and may not distinguish top-performing models very well.
 
 What the number tells us: The score tells us that Claude likely performs well with coding.
 
