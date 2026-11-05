@@ -120,9 +120,7 @@ What the number doesn't tell us: The benchmark does not identify issues we may e
 
 ## Part E - Best For Whom?
 
-For a three-person team at a small local company sharing one code repository on a tight budget I would recommend Gemini CLI.  Their prices and limits are clearly documented.
-At $19.99/month for their Pro package the company would have 1,500 requests daily which would likely be sufficient on a small team.  I came to this conclusion from the data involving cost and limitations.
-One risk would be that the team would need to be in constant communication about their usage because one coder might make several requests in a day that other coders don't know about and run risk of going over the limit and costing the company more then budgeted.
+For a three-person team at a small local company sharing one code repository on a tight budget I would recommend Codex.  To make this recommendation I looked at the context strategy and Permissions.  I liked that Codex made changes efficiently and reported files that were changed and why.  VS-Code's had more permissions to grant which could potentially slow down the team's productivity.  It requested permission to run ad-hoc Python code, checked diagnostics, and started Uvicorn. It then requested approval for virtual environment creation, Python execution, and PowerShell commands.  One risk would be that the team would have to take the time to double check the work on their own without Codex stopping at multiple points asking if changes are okay.
 
 
 
