@@ -19,40 +19,52 @@ harness-report.md
 ### Codex Branch (codex-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
-Check														Result
-Single message request returns 200 with reply and model		Passed
-Conversation history influences answer						Passed
-Empty messages array returns 422							Passed
-Missing model returns 502									passed
-Ollama stopped returns 503									Passed
+|Check | Result |
+|Single message request returns 200 with reply and model | Passed |
+|Conversation history influences answer | Passed |
+|Empty messages array returns 422 | Passed |
+|Missing model returns 502 | Passed |
+|Ollama stopped returns 503 | Passed |
 
-Did the agent change anything the spec said to leave alone: No
-Did the agent add anything nobody asked for:	It added a note to the Readme file: https://github.com/Lyssari/agentic-ai/blob/main/chat-web/README.md (Last section)
+**Did the agent change anything the spec said to leave alone?**
 
-Specific lines of note: https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py
-	Line 106: return {"reply": reply, "model": model}									Passed when I tested this and returned a reply and model name.
-	Line 24: messages: list[ChatMessage] = Field(min_length=1)							Passed when I tested this and returned 422
-	Line 94:   raise HTTPException(status_code=502, detail=f"Ollama error: {error}")	Passed when I tested this and returned 502
-	Lines 76-79: raise HTTPException()													Passed when I tested this with Ollama stopped and returned 503
+- No
+
+**Did the agent add anything nobody asked for?**
+
+- Yes.	It added a note to the Readme file: https://github.com/Lyssari/agentic-ai/blob/main/chat-web/README.md#L6 (Last section)
+
+**Specific lines of note** https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py
+
+- [Line 106] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L106) - return {"reply": reply, "model": model} . Passed when I tested this and returned a reply and model name.
+- [Line 24] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L24) - messages: list[ChatMessage] = Field(min_length=1) . Passed when I tested this and returned 422.
+- [Line 94] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L94) - raise HTTPException(status_code=502, detail=f"Ollama error: {error}") . Passed when I tested this and returned 502.
+- [Lines 76-79] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L76) - raise HTTPException() . Passed when I tested this with Ollama stopped and returned 503.
 
 ### VS-Code Agent Branch (vscode-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
-Check														Result
-Single message request returns 200 with reply and model		Passed
-Conversation history influences answer						Passed
-Empty messages array returns 422							Passed
-Missing model returns 502									passed
-Ollama stopped returns 503									Passed
+|Check | Result |
+| Single message request returns 200 with reply and model | Passed |
+|Conversation history influences answer | Passed |
+|Empty messages array returns 422 | Passed |
+|Missing model returns 502 | Passed |
+|Ollama stopped returns 503 | Passed |
 
-Did the agent change anything the spec said to leave alone: No
-Did the agent add anything nobody asked for:	No
+**Did the agent change anything the spec said to leave alone?**
 
-Specific lines of note: https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py
-	Line 96: return {"reply": reply, "model": model}											Passed when I tested this and returned a reply and model name.
-	Line 24:  messages: list[ChatMessage] = Field(min_length=1)									Passed when I tested this and returned 422
-	Line 94: raise HTTPException(status_code=502, detail="Ollama returned an invalid response")	Passed when I tested this and returned 502
-	Lines 76-79:  raise HTTPException()															Passed when I tested this with Ollama stopped and returned 503
+- No
+
+**Did the agent add anything nobody asked for?**	
+
+- No
+
+**Specific lines of note** https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py
+
+- [Line 96] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L96) - return {"reply": reply, "model": model} . Passed when I tested this and returned a reply and model name.
+- [Line 24] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L24) - messages: list[ChatMessage] = Field(min_length=1) . Passed when I tested this and returned 422
+- [Line 94] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L94) - raise HTTPException(status_code=502, detail="Ollama returned an invalid response") .	Passed when I tested this and returned 502.
+- [Lines 76-79] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L76) - raise HTTPException() . Passed when I tested this with Ollama stopped and returned 503
 
 ## Approval Prompt (VS-Code)
 
