@@ -2,17 +2,16 @@ harness-report.md
 
 ## Notes Table
 
-| Category | Notes |
-|----------|-------|
-|Files Read | AGENTS.md, README.md, requirements.txt, main.py, docs/ollama-chat-notes.md, docs/chat-specs.md |
-|Commands run | pip install -r requirements.txt, uvicorn main:app --reload, git switch -c codex-chat, git switch -c vscode-chat, git status, git ls-tree -r --name-only codex-chat, git ls-tree -r --name-only vscode-chat |
-|Files Changed by codex | main.py (added /chat route), requirements.txt (added requests dependency), README.md (added endpoint documentation) |
-|Files changed by VS Code Agent | main.py (added /chat route), requirements.txt (added requests dependency) |
-|Approval Prompts | VS Code Agent requested approval for creating a virtual environment, running ad-hoc Python code, and running a PowerShell command. Codex did not request approvals. |
-|Messages Sent | "Implement POST /chat as described in docs/chat-spec.md. Follow AGENTS.md. When you finish, list every file you changed and why. Don't commit." |
-|Checks passed	| Successful chat request returned 200. Conversation history was used correctly. Empty messages list returned 422. Missing model returned 502. Ollama unavailable returned 503. Existing /health, /echo, and /models routes still worked. |
-|Unrequested changes | Codex also updated README.md with additional endpoint documentation. No changes were made to files the specification said to leave alone. |
-|Cost Information | No token, cost, or usage information was displayed by either agent. |				
+| Category | Codex | VS Code Agent |
+|----------|-------|---------------|
+|Files Read | AGENTS.md, README.md, requirements.txt, main.py, docs/ollama-chat-notes.md, docs/chat-specs.md | AGENTS.md, README.md, requirements.txt, main.py, docs/ollama-chat-notes.md, docs/chat-specs.md |
+|Commands Requested | None shown | Create virtual environment, run ad-hoc Python, run PowerShell command |
+|Files Changed | main.py (added /chat route), requirements.txt (added requests dependency), README.md (added endpoint documentation) | main.py (added /chat route), requirements.txt (added requests dependency) |
+|Approval Prompts | None | Requested approval for creating a virtual environment, running ad-hoc Python code, and running a PowerShell command. |
+|Messages Sent | "Implement POST /chat as described in docs/chat-spec.md. Follow AGENTS.md. When you finish, list every file you changed and why. Don't commit." | "Implement POST /chat as described in docs/chat-spec.md. Follow AGENTS.md. When you finish, list every file you changed and why. Don't commit." |
+|Checks passed	| Successful chat request returned 200. Conversation history was used correctly. Empty messages list returned 422. Missing model returned 502. Ollama unavailable returned 503. Existing /health, /echo, and /models routes still worked. | Successful chat request returned 200. Conversation history was used correctly. Empty messages list returned 422. Missing model returned 502. Ollama unavailable returned 503. Existing /health, /echo, and /models routes still worked. |
+|Unrequested changes | Updated README.md with additional endpoint documentation. | None observed |
+|Cost Information | No token, cost, or usage information was displayed. |	No token, cost, or usage information was displayed. |			
 
 ## Results I Verified
 
