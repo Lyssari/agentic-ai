@@ -19,14 +19,13 @@ harness-report.md
 ### Codex Branch (codex-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
-
 |Check | Result |
+|------|--------|
 |Single message request returns 200 with reply and model | Passed |
 |Conversation history influences answer | Passed |
 |Empty messages array returns 422 | Passed |
 |Missing model returns 502 | Passed |
 |Ollama stopped returns 503 | Passed |
-
 
 **Did the agent change anything the spec said to leave alone?**
 
@@ -46,14 +45,13 @@ I ran all required tests after installing dependencies and starting the FastAPI 
 ### VS-Code Agent Branch (vscode-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
-
 |Check | Result |
+|------|--------|
 | Single message request returns 200 with reply and model | Passed |
 |Conversation history influences answer | Passed |
 |Empty messages array returns 422 | Passed |
 |Missing model returns 502 | Passed |
 |Ollama stopped returns 503 | Passed |
-
 
 **Did the agent change anything the spec said to leave alone?**
 
