@@ -1,6 +1,7 @@
 harness-report.md
 
-## Notes Table
+## Part B - What Happened in the Lab
+### Notes Table
 
 | Category | Codex | VS Code Agent |
 |----------|-------|---------------|
@@ -13,9 +14,9 @@ harness-report.md
 |Unrequested changes | Updated README.md with additional endpoint documentation. | None observed |
 |Cost Information | No token, cost, or usage information was displayed. |	No token, cost, or usage information was displayed. |			
 
-## Results I Verified
+### Results I Verified
 
-### Codex Branch (codex-chat)
+#### Codex Branch (codex-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
 |Check | Result |
@@ -41,7 +42,7 @@ I ran all required tests after installing dependencies and starting the FastAPI 
 - [Line 94] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L94) - raise HTTPException(status_code=502, detail=f"Ollama error: {error}") . Passed when I tested this and returned 502.
 - [Lines 76-79] (https://github.com/Lyssari/agentic-ai/blob/main/chat-web/main.py#L76) - raise HTTPException() . Passed when I tested this with Ollama stopped and returned 503.
 
-### VS-Code Agent Branch (vscode-chat)
+#### VS-Code Agent Branch (vscode-chat)
 I ran all required tests after installing dependencies and starting the FastAPI server.
 
 |Check | Result |
@@ -67,7 +68,7 @@ I ran all required tests after installing dependencies and starting the FastAPI 
 - [Line 94] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L94) - raise HTTPException(status_code=502, detail="Ollama returned an invalid response") .	Passed when I tested this and returned 502.
 - [Lines 76-79] (https://github.com/Lyssari/agentic-ai/blob/vscode-chat/chat-web/main.py#L76) - raise HTTPException() . Passed when I tested this with Ollama stopped and returned 503
 
-## Approval Prompt (VS-Code)
+### Approval Prompt (VS-Code)
 
 What it asked to do:	Create a Virtual Environment: Allow Once
 
@@ -76,7 +77,7 @@ The agent requested permission before making changes to the development enivornm
 installed packages that I didn't want installed.  Also, it could have altered files that I might not want changed.  VS-Code was good about asking me to review as it made Changes.
 This helps to prevent unwanted changes to my virtual environment.
 
-## The NOTICE.txt Check
+### The NOTICE.txt Check
 
 Neither agent created a NOTICE.txt file.
 
@@ -121,8 +122,3 @@ What the number doesn't tell us: The benchmark does not identify issues we may e
 ## Part E - Best For Whom?
 
 For a three-person team at a small local company sharing one code repository on a tight budget, I would recommend Codex.  To make this recommendation I looked at the context strategy and Permissions.  I liked that Codex made changes efficiently and reported files that were changed and why.  VS-Code's had more permissions to grant which could potentially slow down the team's productivity.  It requested permission to run ad-hoc Python code, checked diagnostics, and started Uvicorn. It then requested approval for virtual environment creation, Python execution, and PowerShell commands.  One risk would be that the team would have to take the time to double check the work on their own without Codex stopping at multiple points asking if changes are okay.
-
-
-
-
-
