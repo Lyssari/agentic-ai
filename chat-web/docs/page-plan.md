@@ -24,7 +24,7 @@ Check: Display a message containing <i>hi</i> and confirm the tags appear litera
 Files: static/app.js
 Check: Send a message and confirm both it and the reply appear.
 
-- [ ] Step 7: Continue the conversation with history. Keep the conversation in a JavaScript list and send the full history with each /chat request.
+- [x] Step 7: Continue the conversation with history. Keep the conversation in a JavaScript list and send the full history with each /chat request.
 Files: static/app.js
 Check: Share a piece of information, ask about it in a follow-up, and confirm the model can use the earlier message.
 

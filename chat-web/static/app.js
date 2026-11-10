@@ -87,7 +87,7 @@ async function sendMessage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        messages: [{ role: "user", content }],
+        messages: [...conversation, { role: "user", content }],
         model,
       }),
     });

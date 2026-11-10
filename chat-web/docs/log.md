@@ -93,3 +93,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Connected the Send button in `static/app.js` to POST `/chat` with the current user message and selected model. The page appends the user message and assistant reply to the conversation after a successful response. Marked step 6 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the Send click sends only the current message and selected model, then renders both the user message and reply. Uvicorn served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health`, `/echo`, and `/models` returned successful responses, and OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`.
 - Next: Step 7, send conversation history with each request.
+
+## 2026-11-09 - Page Plan Step 7: Continue the Conversation with History
+- Request: Complete only step 7 of `docs/page-plan.md`; do not commit.
+- Changed: Updated `static/app.js` so each `/chat` request includes the existing conversation and the current user message. History is still updated only after a successful reply. Marked step 7 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the first request includes the first user message and the second includes the earlier user message, assistant reply, and follow-up. Uvicorn served `/`, `/static/app.js`, `/docs`, and `/openapi.json` with HTTP 200; OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` and `/echo` returned successful responses.
+- Next: Step 8, support keyboard sending and busy feedback.
