@@ -5,6 +5,7 @@ const statusMessage = document.querySelector("#status");
 const errorMessage = document.querySelector("#error");
 const conversationElement = document.querySelector("#conversation");
 const conversation = [];
+let isSending = false;
 
 function renderConversation() {
   conversationElement.replaceChildren();
@@ -66,6 +67,10 @@ async function loadModels() {
 }
 
 async function sendMessage() {
+  if (isSending) {
+    return;
+  }
+
   const content = messageInput.value;
   const model = modelSelect.value;
 
@@ -81,6 +86,10 @@ async function sendMessage() {
     errorMessage.hidden = false;
     return;
   }
+
+  isSending = true;
+  sendButton.disabled = true;
+  statusMessage.textContent = "Working...";
 
   try {
     const response = await fetch("/chat", {
@@ -112,9 +121,19 @@ async function sendMessage() {
       ? error.message
       : "Could not send the message.";
     errorMessage.hidden = false;
+  } finally {
+    isSending = false;
+    sendButton.disabled = false;
+    statusMessage.textContent = "Ready.";
   }
 }
 
 sendButton.addEventListener("click", sendMessage);
+messageInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
 renderConversation();
 loadModels();

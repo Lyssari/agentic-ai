@@ -121,6 +121,13 @@ label {
   resize: vertical;
 }
 
+#message-help {
+  grid-column: 1 / -1;
+  margin: -0.25rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
 button {
   min-height: 2.75rem;
   padding: 0.6rem 1rem;

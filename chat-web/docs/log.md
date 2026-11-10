@@ -99,3 +99,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Updated `static/app.js` so each `/chat` request includes the existing conversation and the current user message. History is still updated only after a successful reply. Marked step 7 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the first request includes the first user message and the second includes the earlier user message, assistant reply, and follow-up. Uvicorn served `/`, `/static/app.js`, `/docs`, and `/openapi.json` with HTTP 200; OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` and `/echo` returned successful responses.
 - Next: Step 8, support keyboard sending and busy feedback.
+
+## 2026-11-09 - Page Plan Step 8: Keyboard Sending and Busy Feedback
+- Request: Complete only step 8 of `docs/page-plan.md`; do not commit.
+- Changed: Added Enter-to-send and preserved Shift+Enter for a newline in `static/app.js`. The Send button is disabled while a request is pending, repeated sends are ignored, and the status region displays "Working..." until the request finishes. Added an accessible keyboard shortcut hint in `static/index.html` and styled it in `static/style.css`. Marked step 8 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed Shift+Enter was left alone, Enter prevented a newline and started one request, another Enter was ignored while pending, and the Send button/status changed back after the reply. At port 8765, `/`, `/static/app.js`, `/static/style.css`, `/docs`, `/openapi.json`, `/health`, `/echo`, and `/models` responded successfully; OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
+- Next: Step 9, add New chat behavior.

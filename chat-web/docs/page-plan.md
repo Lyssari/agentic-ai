@@ -28,7 +28,7 @@ Check: Send a message and confirm both it and the reply appear.
 Files: static/app.js
 Check: Share a piece of information, ask about it in a follow-up, and confirm the model can use the earlier message.
 
-- [ ] Step 8: Support keyboard sending and busy feedback. Send on Enter, use Shift+Enter for a newline, and disable Send while a reply is pending while showing a working status.
+- [x] Step 8: Support keyboard sending and busy feedback. Send on Enter, use Shift+Enter for a newline, and disable Send while a reply is pending while showing a working status.
 Files: static/app.js, static/index.html, static/style.css
 Check: Try both Enter shortcuts, then send a message and confirm the page shows that it’s working and prevents another send until the reply arrives.
 
