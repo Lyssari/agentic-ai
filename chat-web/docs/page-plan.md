@@ -36,7 +36,7 @@ Check: Try both Enter shortcuts, then send a message and confirm the page shows 
 Files: static/app.js
 Check: Start a new chat and ask about information from the previous conversation; confirm that prior history is no longer sent.
 
-- [ ] Step 10: Handle request failures. Show a readable error when /chat fails, and ensure a failed message is not added to conversation history.
+- [x] Step 10: Handle request failures. Show a readable error when /chat fails, and ensure a failed message is not added to conversation history.
 Files: static/app.js
 Check: Stop Ollama, send a message, and confirm the page shows an error without crashing. Confirm the failed message was not added to the conversation history. Restart Ollama and confirm sending works again.
 

@@ -94,21 +94,33 @@ async function sendMessage() {
   statusMessage.textContent = "Working...";
 
   try {
-    const response = await fetch("/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        messages: [...conversation, { role: "user", content }],
-        model,
-      }),
-    });
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.detail || "Could not send the message.");
+    let response;
+    try {
+      response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [...conversation, { role: "user", content }],
+          model,
+        }),
+      });
+    } catch {
+      throw new Error("Could not reach the chat service. Check that the app and Ollama are running.");
     }
 
-    if (typeof result.reply !== "string" || typeof result.model !== "string") {
+    let result;
+    try {
+      result = await response.json();
+    } catch {
+      result = null;
+    }
+
+    if (!response.ok) {
+      const detail = typeof result?.detail === "string" ? result.detail : "";
+      throw new Error(detail || `The chat request failed (HTTP ${response.status}).`);
+    }
+
+    if (!result || typeof result.reply !== "string" || typeof result.model !== "string") {
       throw new Error("The chat reply was not in the expected format.");
     }
 
@@ -119,9 +131,9 @@ async function sendMessage() {
     renderConversation();
     messageInput.value = "";
   } catch (error) {
-    errorMessage.textContent = error instanceof Error
+    errorMessage.textContent = error instanceof Error && error.message
       ? error.message
-      : "Could not send the message.";
+      : "Could not send the message. Please try again.";
     errorMessage.hidden = false;
   } finally {
     isSending = false;
