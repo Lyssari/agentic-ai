@@ -105,3 +105,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Added Enter-to-send and preserved Shift+Enter for a newline in `static/app.js`. The Send button is disabled while a request is pending, repeated sends are ignored, and the status region displays "Working..." until the request finishes. Added an accessible keyboard shortcut hint in `static/index.html` and styled it in `static/style.css`. Marked step 8 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed Shift+Enter was left alone, Enter prevented a newline and started one request, another Enter was ignored while pending, and the Send button/status changed back after the reply. At port 8765, `/`, `/static/app.js`, `/static/style.css`, `/docs`, `/openapi.json`, `/health`, `/echo`, and `/models` responded successfully; OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
 - Next: Step 9, add New chat behavior.
+
+## 2026-11-09 - Page Plan Step 9: New Chat Behavior
+- Request: Complete only step 9 of `docs/page-plan.md`; do not commit.
+- Changed: Connected New chat in `static/app.js` to clear browser-side conversation history and redraw the empty conversation without refreshing. Disabled New chat while a reply is pending so that an active response cannot repopulate the conversation after it is cleared. Marked step 9 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed New chat clears the conversation display and that the following `/chat` request contains no messages from the prior conversation. Uvicorn served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health` and `/echo` returned expected data, and OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`.
+- Next: Step 10, handle request failures.

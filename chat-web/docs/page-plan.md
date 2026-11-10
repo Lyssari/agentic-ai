@@ -32,7 +32,7 @@ Check: Share a piece of information, ask about it in a follow-up, and confirm th
 Files: static/app.js, static/index.html, static/style.css
 Check: Try both Enter shortcuts, then send a message and confirm the page shows that it’s working and prevents another send until the reply arrives.
 
-- [ ] Step 9: Add New chat behavior. Clear the browser-side history and conversation display without refreshing the page.
+- [x] Step 9: Add New chat behavior. Clear the browser-side history and conversation display without refreshing the page.
 Files: static/app.js
 Check: Start a new chat and ask about information from the previous conversation; confirm that prior history is no longer sent.
 

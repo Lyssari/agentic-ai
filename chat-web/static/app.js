@@ -1,6 +1,7 @@
 const modelSelect = document.querySelector("#model-select");
 const messageInput = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-button");
+const newChatButton = document.querySelector("#new-chat-button");
 const statusMessage = document.querySelector("#status");
 const errorMessage = document.querySelector("#error");
 const conversationElement = document.querySelector("#conversation");
@@ -89,6 +90,7 @@ async function sendMessage() {
 
   isSending = true;
   sendButton.disabled = true;
+  newChatButton.disabled = true;
   statusMessage.textContent = "Working...";
 
   try {
@@ -124,11 +126,16 @@ async function sendMessage() {
   } finally {
     isSending = false;
     sendButton.disabled = false;
+    newChatButton.disabled = false;
     statusMessage.textContent = "Ready.";
   }
 }
 
 sendButton.addEventListener("click", sendMessage);
+newChatButton.addEventListener("click", () => {
+  conversation.length = 0;
+  renderConversation();
+});
 messageInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
     event.preventDefault();
