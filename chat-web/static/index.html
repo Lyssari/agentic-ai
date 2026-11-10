@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Ollama Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="chat-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Local chat</p>
+          <h1>Ollama Chat</h1>
+        </div>
+        <button class="button button-secondary" id="new-chat" type="button">New chat</button>
+      </header>
+
+      <section class="chat-panel" aria-label="Chat">
+        <div class="model-row">
+          <label for="model-select">Model</label>
+          <select id="model-select" disabled>
+            <option value="">Loading models…</option>
+          </select>
+          <p class="model-status" id="model-status" role="status" aria-live="polite">Loading installed models…</p>
+        </div>
+
+        <div class="conversation" id="conversation" aria-label="Conversation" aria-live="polite" aria-relevant="additions text">
+          <p class="empty-state" id="empty-state">Choose a model and send a message to begin.</p>
+        </div>
+
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+
+        <form class="composer" id="chat-form">
+          <label class="visually-hidden" for="message-input">Your message</label>
+          <textarea id="message-input" name="message" rows="3" placeholder="Write a message…" required></textarea>
+          <div class="composer-footer">
+            <p>Enter to send · Shift+Enter for a new line</p>
+            <button class="button button-primary" id="send-button" type="submit" disabled>Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

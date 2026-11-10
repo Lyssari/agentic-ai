@@ -1,14 +1,18 @@
 import json
 from http.client import HTTPException as HTTPProtocolError
+from pathlib import Path
 from typing import Literal
 from urllib.error import URLError
 from urllib.request import urlopen
 
 import requests
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI()
+STATIC_DIR = Path(__file__).parent / "static"
 
 
 class EchoRequest(BaseModel):
@@ -104,3 +108,11 @@ def chat(request: ChatRequest):
         raise HTTPException(status_code=502, detail="Ollama error: invalid response")
 
     return {"reply": reply, "model": model}
+
+
+@app.get("/")
+def chat_page():
+    return FileResponse(STATIC_DIR / "index.html")
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
