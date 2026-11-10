@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1f2937;
+  background: #f3f6fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  width: min(100%, 48rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  background: #fff;
+  border: 1px solid #dbe3ed;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgb(31 41 55 / 8%);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  color: #123253;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  line-height: 1.2;
+}
+
+section[aria-label="Conversation"] {
+  margin-bottom: 1.5rem;
+}
+
+#conversation {
+  min-height: 18rem;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+#conversation:empty::before {
+  color: #64748b;
+  content: "Your conversation will appear here.";
+}
+
+section[aria-label="Message controls"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+label {
+  color: #334155;
+  font-weight: 600;
+}
+
+#model-select,
+#message-input {
+  grid-column: 1 / -1;
+  width: 100%;
+  border: 1px solid #94a3b8;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #1f2937;
+  font: inherit;
+}
+
+#model-select {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+#message-input {
+  min-height: 7rem;
+  padding: 0.75rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #0b5cab;
+  border-radius: 0.5rem;
+  background: #0b5cab;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #084b8c;
+}
+
+#new-chat-button {
+  border-color: #64748b;
+  background: #fff;
+  color: #334155;
+}
+
+#new-chat-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+section[aria-label="Status and errors"] {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+}
+
+#status,
+#error {
+  margin: 0;
+}
+
+#status {
+  color: #475569;
+}
+
+#error {
+  color: #b42318;
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 1rem 0.5rem;
+  }
+
+  main {
+    border-radius: 0.75rem;
+  }
+
+  section[aria-label="Message controls"] {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}

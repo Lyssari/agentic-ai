@@ -8,7 +8,7 @@ Check: Open http://127.0.0.1:8000/ and confirm the page loads. Open /docs and co
 Files: static/index.html
 Check: Open / and confirm the page controls and conversation area appear.
 
-- [ ] Step 3: Make the page readable and usable. Style the layout and controls for a clean, readable chat page.
+- [x] Step 3: Make the page readable and usable. Style the layout and controls for a clean, readable chat page.
 Files: static/style.css
 Check: Reload / and confirm the controls and message area are easy to see and use.
 
