@@ -117,3 +117,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Updated `static/app.js` to show the API's error detail when `/chat` returns an error, use a clear fallback for unreadable error responses, and explain when the browser cannot reach the chat service. Failed messages stay out of conversation history because history is updated only after a valid successful reply. Marked step 10 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed a 503 error is displayed, the failed message is not rendered or saved in history, and a retry succeeds with the earlier failure absent from its history. The running app at port 8765 served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health` and `/echo` returned expected results, and OpenAPI listed `/health`, `/models`, `/echo`, and `/chat`.
 - Next: Step 11, final verification of the page and routes.
+
+## 2026-11-09 - Page Plan Step 11: Final Verification
+- Request: Complete only step 11 of `docs/page-plan.md`; do not commit.
+- Changed: Marked step 11 complete in `docs/page-plan.md` and recorded verification here. No application code changed.
+- Check: Started Uvicorn on port 8765. `/`, `/static/app.js`, `/static/style.css`, `/docs`, and `/openapi.json` returned HTTP 200. OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` returned `{"status":"ok"}`, `/echo` returned `{"message":"hi","length":2}`, and `/models` returned the installed `llama3.2:3b`. Two real `/chat` requests confirmed the follow-up reply recalled the earlier code word `copper fox`.
+- Next: Page plan complete.

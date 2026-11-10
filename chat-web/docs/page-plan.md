@@ -40,7 +40,7 @@ Check: Start a new chat and ask about information from the previous conversation
 Files: static/app.js
 Check: Stop Ollama, send a message, and confirm the page shows an error without crashing. Confirm the failed message was not added to the conversation history. Restart Ollama and confirm sending works again.
 
-- [ ] Step 11: Run a final verification of the page and routes. Files: no changes expected
+- [x] Step 11: Run a final verification of the page and routes. Files: no changes expected
 Check: Open the page at /, try the documented flows, and confirm the existing routes still work in /docs.
 
 
