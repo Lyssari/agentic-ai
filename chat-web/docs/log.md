@@ -87,3 +87,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Added browser-side conversation state and a renderer in `static/app.js` that builds message elements and assigns speaker and message text with `textContent`. Styled user and model messages and preserved typed line breaks in `static/style.css`. Marked step 5 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. A Node DOM mock rendered user text `<i>hi</i>` literally and rendered both user and model messages; the source contains no `innerHTML`. Checked the running app at port 8765: `/`, `/static/app.js`, and `/docs` returned HTTP 200, `/health` returned `{"status":"ok"}`, `/echo` returned `{"message":"hi","length":2}`, and OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
 - Next: Step 6, send a message and show the reply.
+
+## 2026-11-09 - Page Plan Step 6: Send a Message and Show the Reply
+- Request: Complete only step 6 of `docs/page-plan.md`; do not commit.
+- Changed: Connected the Send button in `static/app.js` to POST `/chat` with the current user message and selected model. The page appends the user message and assistant reply to the conversation after a successful response. Marked step 6 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the Send click sends only the current message and selected model, then renders both the user message and reply. Uvicorn served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health`, `/echo`, and `/models` returned successful responses, and OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`.
+- Next: Step 7, send conversation history with each request.

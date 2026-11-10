@@ -20,7 +20,7 @@ Check: Open the selector and confirm it lists the installed models.
 Files: static/app.js, static/style.css
 Check: Display a message containing <i>hi</i> and confirm the tags appear literally instead of formatting the text.
 
-- [ ] Step 6: Send a message and show the reply. Connect the Send button to POST /chat, using the request and response format supported by the existing route. Show the user message and model reply in the conversation.
+- [x] Step 6: Send a message and show the reply. Connect the Send button to POST /chat, using the request and response format supported by the existing route. Show the user message and model reply in the conversation.
 Files: static/app.js
 Check: Send a message and confirm both it and the reply appear.
 

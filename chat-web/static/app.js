@@ -1,4 +1,6 @@
 const modelSelect = document.querySelector("#model-select");
+const messageInput = document.querySelector("#message-input");
+const sendButton = document.querySelector("#send-button");
 const statusMessage = document.querySelector("#status");
 const errorMessage = document.querySelector("#error");
 const conversationElement = document.querySelector("#conversation");
@@ -63,5 +65,56 @@ async function loadModels() {
   }
 }
 
+async function sendMessage() {
+  const content = messageInput.value;
+  const model = modelSelect.value;
+
+  if (!content.trim()) {
+    return;
+  }
+
+  errorMessage.hidden = true;
+  errorMessage.textContent = "";
+
+  if (!model) {
+    errorMessage.textContent = "Choose a model before sending a message.";
+    errorMessage.hidden = false;
+    return;
+  }
+
+  try {
+    const response = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [{ role: "user", content }],
+        model,
+      }),
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.detail || "Could not send the message.");
+    }
+
+    if (typeof result.reply !== "string" || typeof result.model !== "string") {
+      throw new Error("The chat reply was not in the expected format.");
+    }
+
+    conversation.push(
+      { role: "user", content },
+      { role: "assistant", content: result.reply },
+    );
+    renderConversation();
+    messageInput.value = "";
+  } catch (error) {
+    errorMessage.textContent = error instanceof Error
+      ? error.message
+      : "Could not send the message.";
+    errorMessage.hidden = false;
+  }
+}
+
+sendButton.addEventListener("click", sendMessage);
 renderConversation();
 loadModels();
