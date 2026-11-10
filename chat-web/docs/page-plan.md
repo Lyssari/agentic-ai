@@ -4,7 +4,7 @@
 Files: main.py only if needed; otherwise no change
 Check: Open http://127.0.0.1:8000/ and confirm the page loads. Open /docs and confirm /health, /echo, /models, and /chat are still listed.
 
-- [ ] Step 2: Create the page structure. Add the model selector, conversation area, message input, Send button, New chat button, and status/error area.
+- [x] Step 2: Create the page structure. Add the model selector, conversation area, message input, Send button, New chat button, and status/error area.
 Files: static/index.html
 Check: Open / and confirm the page controls and conversation area appear.
 
