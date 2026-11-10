@@ -75,3 +75,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Added `static/style.css` with a responsive layout, readable conversation area, clear controls, and visible keyboard focus. Linked the stylesheet from `static/index.html` so the styles load. Marked step 3 complete in `docs/page-plan.md`.
 - Check: Started the app with the project virtual environment. `/` and `/static/style.css` returned HTTP 200, `/docs` returned HTTP 200, and `/openapi.json` still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` and `/models` also returned HTTP 200. I did not inspect the rendered page in a browser.
 - Next: Step 4, load the installed models into the selector.
+
+## 2026-11-09 - Page Plan Step 4: Load Installed Models
+- Request: Complete only step 4 of `docs/page-plan.md`; do not commit.
+- Changed: Added `static/app.js` to fetch `/models`, add returned names to the model selector, and show loading, empty-list, and error feedback. Added the deferred script reference to `static/index.html` and marked step 4 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. Ran Uvicorn and confirmed `/`, `/static/app.js`, and `/docs` returned HTTP 200; `/openapi.json` still listed `/health`, `/models`, `/echo`, and `/chat`. `/models` returned `{"models":["llama3.2:3b"]}`, and a Node runtime check confirmed that name was added to the selector.
+- Next: Step 5, display messages as plain text.

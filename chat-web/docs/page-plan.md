@@ -12,7 +12,7 @@ Check: Open / and confirm the page controls and conversation area appear.
 Files: static/style.css
 Check: Reload / and confirm the controls and message area are easy to see and use.
 
-- [ ] Step 4: Load the installed models. Fetch the model list from GET /models and fill the model selector.
+- [x] Step 4: Load the installed models. Fetch the model list from GET /models and fill the model selector.
 Files: static/app.js
 Check: Open the selector and confirm it lists the installed models.
 
