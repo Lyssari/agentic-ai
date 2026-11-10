@@ -7,14 +7,14 @@ This program measures the length of a message that the user provides and returns
 Python 3, FastAPI, uvicorn.
 
 ## Structure
-- main.py: the FastAPI app and all routes
-- static/: the chat page (index.html, style.css, app.js)
-- docs/: specs, plans, the session log, the evidence
+- main.py: the FastAPI app and all routes are still there
+- static/: the chat page (index.html, style.css, app.js) are included
+- docs/: specs, plans, the session log, the evidence is there
 
 ## Conventions
-- The page is plain HTML, CSS, and JavaScript in static/. No frameworks, no build step, and nothing loaded from other websites.
-- Show text from users or the model with textContent, never innerHTML.
-- One task per chat.  If a plan file exists, it is the source of truth for what's done and what's next.
+- The page is plain HTML, CSS, and JavaScript in static/. No frameworks, no build step, and nothing will be loaded from other websites.
+- Show text from users or the model with textContent, never use innerHTML.
+- One task done per chat.  If a plan file exists, use the plan for the source of what's done and what's next.
 
 ## How to run
 Activate the venv, then: uvicorn main:app --reload
