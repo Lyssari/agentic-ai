@@ -16,7 +16,7 @@ Check: Reload / and confirm the controls and message area are easy to see and us
 Files: static/app.js
 Check: Open the selector and confirm it lists the installed models.
 
-- [ ] Step 5: Display messages as plain text. Add browser-side conversation state and render user and model messages using textContent rather than innerHTML.
+- [x] Step 5: Display messages as plain text. Add browser-side conversation state and render user and model messages using textContent rather than innerHTML.
 Files: static/app.js, static/style.css
 Check: Display a message containing <i>hi</i> and confirm the tags appear literally instead of formatting the text.
 

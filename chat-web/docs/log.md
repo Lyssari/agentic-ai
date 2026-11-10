@@ -81,3 +81,9 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Changed: Added `static/app.js` to fetch `/models`, add returned names to the model selector, and show loading, empty-list, and error feedback. Added the deferred script reference to `static/index.html` and marked step 4 complete in `docs/page-plan.md`.
 - Check: `node --check static/app.js` passed. Ran Uvicorn and confirmed `/`, `/static/app.js`, and `/docs` returned HTTP 200; `/openapi.json` still listed `/health`, `/models`, `/echo`, and `/chat`. `/models` returned `{"models":["llama3.2:3b"]}`, and a Node runtime check confirmed that name was added to the selector.
 - Next: Step 5, display messages as plain text.
+
+## 2026-11-09 - Page Plan Step 5: Display Messages as Plain Text
+- Request: Complete only step 5 of `docs/page-plan.md`; do not commit.
+- Changed: Added browser-side conversation state and a renderer in `static/app.js` that builds message elements and assigns speaker and message text with `textContent`. Styled user and model messages and preserved typed line breaks in `static/style.css`. Marked step 5 complete in `docs/page-plan.md`.
+- Check: `node --check static/app.js` passed. A Node DOM mock rendered user text `<i>hi</i>` literally and rendered both user and model messages; the source contains no `innerHTML`. Checked the running app at port 8765: `/`, `/static/app.js`, and `/docs` returned HTTP 200, `/health` returned `{"status":"ok"}`, `/echo` returned `{"message":"hi","length":2}`, and OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
+- Next: Step 6, send a message and show the reply.

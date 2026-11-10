@@ -1,6 +1,28 @@
 const modelSelect = document.querySelector("#model-select");
 const statusMessage = document.querySelector("#status");
 const errorMessage = document.querySelector("#error");
+const conversationElement = document.querySelector("#conversation");
+const conversation = [];
+
+function renderConversation() {
+  conversationElement.replaceChildren();
+
+  for (const message of conversation) {
+    const messageElement = document.createElement("article");
+    messageElement.className = `message message--${message.role}`;
+
+    const speaker = document.createElement("p");
+    speaker.className = "message__speaker";
+    speaker.textContent = message.role === "user" ? "You" : "Model";
+
+    const content = document.createElement("p");
+    content.className = "message__content";
+    content.textContent = message.content;
+
+    messageElement.append(speaker, content);
+    conversationElement.append(messageElement);
+  }
+}
 
 async function loadModels() {
   statusMessage.textContent = "Loading installed models…";
@@ -41,4 +63,5 @@ async function loadModels() {
   }
 }
 
+renderConversation();
 loadModels();
