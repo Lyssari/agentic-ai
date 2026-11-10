@@ -64,62 +64,104 @@ The syntax check passed. I couldn’t run the app or exercise the endpoint becau
 - Context left at end:  Implemented POST /chat using the default model llama3.2:3b, non-empty message validation, non-streaming Ollama requests, and required 503/502 error handling. Modified main.py and requirements.txt. Performed mocked validation, success, and error testing. Pylance reported no errors and Uvicorn started successfully. Browser rendering of /docs was not confirmed because the browser check was skipped.
 - Next time: I should spend more time evaluating what was added to the code to understand better.
 
+## 2026-11-09 - One-Shot Page Build
+- Branch: oneshot-page
+- First prompt: Build the chat page described in docs/page-spec.md. Follow AGENTS.md. When you finish, list every file you changed and tell me how to check it. Don't commit.
+- Turns: 1 · New chat: yes
+- I checked: Opened / and confirmed the page loaded. Tested model selection, sending messages, conversation memory, new chat, plain-text rendering of html tags, busy-state behavior, Ollama not running error. /Docs still shows health, echo, models and chat
+- Next time: I will track my time better.
+
+## 2026-11-09 - Planning Chat
+- Branch: planned-page
+- First prompt: Read docs/page-spec.md and AGENTS.md. Write a step-by-step plan to build this page: a numbered list of small steps. For each step, say what changes, which files, and how I can check it worked before going on. Don't write any code and don't change any files.
+- Turns: 1 · New chat: yes
+- I checked: Reviewed the plan, added clarification and verification
+- Next time: Review the plan carefully to get steps in an easy to follow order
+
+## 2026-11-09 - Page Plan Step 1: Starting Point
+- Branch: planned-page
+- First prompt: Do step 1 of docs/page-plan.md, and only step 1. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Started Uvicorn and confirmed the page showed the model selector, conversatin area, message input and send button regions. Ticked step 2.
+- Next time: review plan carefully and follow along with changes
+
 ## 2026-11-09 - Page Plan Step 2: Page Structure
-- Request: Complete only step 2 of `docs/page-plan.md`; do not commit.
-- Changed: Added `static/index.html` with a model selector, conversation area, message input, Send and New chat buttons, and status/error regions. Marked step 2 complete in `docs/page-plan.md`.
-- Check: Started Uvicorn and requested `/`; it returned HTTP 200 and contained all seven expected page controls/regions.
-- Next: Step 3, style the page.
+- Branch: planned-page
+- First prompt: Do step 2 of docs/page-plan.md, and only step 2. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Started Uvicorn and confirmed the page showed the model selector, conversatin area, message input and send button regions. Ticked step 2. Text says Ollama Chat, has a model drop down, a message box and buttons for send and new chat. It doesn't function yet.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 3: Page Styling
-- Request: Complete only step 3 of `docs/page-plan.md`; do not commit.
-- Changed: Added `static/style.css` with a responsive layout, readable conversation area, clear controls, and visible keyboard focus. Linked the stylesheet from `static/index.html` so the styles load. Marked step 3 complete in `docs/page-plan.md`.
-- Check: Started the app with the project virtual environment. `/` and `/static/style.css` returned HTTP 200, `/docs` returned HTTP 200, and `/openapi.json` still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` and `/models` also returned HTTP 200. I did not inspect the rendered page in a browser.
-- Next: Step 4, load the installed models into the selector.
+- Branch: planned-page
+- First prompt: Do step 3 of docs/page-plan.md, and only step 3. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Shows Ollama Chat box with conversation box, model drop down, message box and send and new chat buttons. It's styled but doesn't function. It looks clear and can tab through it. 
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 4: Load Installed Models
-- Request: Complete only step 4 of `docs/page-plan.md`; do not commit.
-- Changed: Added `static/app.js` to fetch `/models`, add returned names to the model selector, and show loading, empty-list, and error feedback. Added the deferred script reference to `static/index.html` and marked step 4 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. Ran Uvicorn and confirmed `/`, `/static/app.js`, and `/docs` returned HTTP 200; `/openapi.json` still listed `/health`, `/models`, `/echo`, and `/chat`. `/models` returned `{"models":["llama3.2:3b"]}`, and a Node runtime check confirmed that name was added to the selector.
-- Next: Step 5, display messages as plain text.
+- Branch: planned-page
+- First prompt: Do step 4 of docs/page-plan.md, and only step 4. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Choose model now has llama3.2:3b as an option. Conversation feature still doesn't work.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 5: Display Messages as Plain Text
-- Request: Complete only step 5 of `docs/page-plan.md`; do not commit.
-- Changed: Added browser-side conversation state and a renderer in `static/app.js` that builds message elements and assigns speaker and message text with `textContent`. Styled user and model messages and preserved typed line breaks in `static/style.css`. Marked step 5 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM mock rendered user text `<i>hi</i>` literally and rendered both user and model messages; the source contains no `innerHTML`. Checked the running app at port 8765: `/`, `/static/app.js`, and `/docs` returned HTTP 200, `/health` returned `{"status":"ok"}`, `/echo` returned `{"message":"hi","length":2}`, and OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
-- Next: Step 6, send a message and show the reply.
+- Branch: planned-page
+- First prompt: Do step 5 of docs/page-plan.md, and only step 5. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: no conversation appears in the window when typing a message. Send button doesn't work until step 6.
+- Next time: Do this step later in the plan after the reply button is functional.
 
 ## 2026-11-09 - Page Plan Step 6: Send a Message and Show the Reply
-- Request: Complete only step 6 of `docs/page-plan.md`; do not commit.
-- Changed: Connected the Send button in `static/app.js` to POST `/chat` with the current user message and selected model. The page appends the user message and assistant reply to the conversation after a successful response. Marked step 6 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the Send click sends only the current message and selected model, then renders both the user message and reply. Uvicorn served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health`, `/echo`, and `/models` returned successful responses, and OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`.
-- Next: Step 7, send conversation history with each request.
+- Branch: planned-page
+- First prompt: Do step 6 of docs/page-plan.md, and only step 6. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Can pick model, message displays in ollama chat window with response. It remembers my name when given.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 7: Continue the Conversation with History
-- Request: Complete only step 7 of `docs/page-plan.md`; do not commit.
-- Changed: Updated `static/app.js` so each `/chat` request includes the existing conversation and the current user message. History is still updated only after a successful reply. Marked step 7 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed the first request includes the first user message and the second includes the earlier user message, assistant reply, and follow-up. Uvicorn served `/`, `/static/app.js`, `/docs`, and `/openapi.json` with HTTP 200; OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` and `/echo` returned successful responses.
-- Next: Step 8, support keyboard sending and busy feedback.
+- Branch: planned-page
+- First prompt: Do step 7 of docs/page-plan.md, and only step 7. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: confirmed the model can use the earlier message
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 8: Keyboard Sending and Busy Feedback
-- Request: Complete only step 8 of `docs/page-plan.md`; do not commit.
-- Changed: Added Enter-to-send and preserved Shift+Enter for a newline in `static/app.js`. The Send button is disabled while a request is pending, repeated sends are ignored, and the status region displays "Working..." until the request finishes. Added an accessible keyboard shortcut hint in `static/index.html` and styled it in `static/style.css`. Marked step 8 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed Shift+Enter was left alone, Enter prevented a newline and started one request, another Enter was ignored while pending, and the Send button/status changed back after the reply. At port 8765, `/`, `/static/app.js`, `/static/style.css`, `/docs`, `/openapi.json`, `/health`, `/echo`, and `/models` responded successfully; OpenAPI still listed `/health`, `/models`, `/echo`, and `/chat`.
-- Next: Step 9, add New chat behavior.
+- Branch: planned-page
+- First prompt: Do step 8 of docs/page-plan.md, and only step 8. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Displays working then ready, can't hit send again, it's disabled while working.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 9: New Chat Behavior
-- Request: Complete only step 9 of `docs/page-plan.md`; do not commit.
-- Changed: Connected New chat in `static/app.js` to clear browser-side conversation history and redraw the empty conversation without refreshing. Disabled New chat while a reply is pending so that an active response cannot repopulate the conversation after it is cleared. Marked step 9 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed New chat clears the conversation display and that the following `/chat` request contains no messages from the prior conversation. Uvicorn served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health` and `/echo` returned expected data, and OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`.
-- Next: Step 10, handle request failures.
+- Branch: planned-page
+- First prompt: Do step 9 of docs/page-plan.md, and only step 9. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: New chat clears prior history and its memory of conversations.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 10: Handle Request Failures
-- Request: Complete only step 10 of `docs/page-plan.md`; do not commit.
-- Changed: Updated `static/app.js` to show the API's error detail when `/chat` returns an error, use a clear fallback for unreadable error responses, and explain when the browser cannot reach the chat service. Failed messages stay out of conversation history because history is updated only after a valid successful reply. Marked step 10 complete in `docs/page-plan.md`.
-- Check: `node --check static/app.js` passed. A Node DOM/fetch mock confirmed a 503 error is displayed, the failed message is not rendered or saved in history, and a retry succeeds with the earlier failure absent from its history. The running app at port 8765 served `/`, `/static/app.js`, and `/docs` with HTTP 200; `/health` and `/echo` returned expected results, and OpenAPI listed `/health`, `/models`, `/echo`, and `/chat`.
-- Next: Step 11, final verification of the page and routes.
+- Branch: planned-page
+- First prompt: Do step 10 of docs/page-plan.md, and only step 10. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: Shows error at the bottom under the ready text that says can't reach ollama. is it running? Restarting Ollama, it works. Failed attempts does not show in message history.
+- Next time: review plan carefully and follow along with changes
 
 ## 2026-11-09 - Page Plan Step 11: Final Verification
-- Request: Complete only step 11 of `docs/page-plan.md`; do not commit.
-- Changed: Marked step 11 complete in `docs/page-plan.md` and recorded verification here. No application code changed.
-- Check: Started Uvicorn on port 8765. `/`, `/static/app.js`, `/static/style.css`, `/docs`, and `/openapi.json` returned HTTP 200. OpenAPI still listed `/health`, `/echo`, `/models`, and `/chat`. `/health` returned `{"status":"ok"}`, `/echo` returned `{"message":"hi","length":2}`, and `/models` returned the installed `llama3.2:3b`. Two real `/chat` requests confirmed the follow-up reply recalled the earlier code word `copper fox`.
-- Next: Page plan complete.
+- Branch: planned-page
+- First prompt: Do step 11 of docs/page-plan.md, and only step 11. Follow AGENTS.md.
+Tell me how to check it. Don't commit.
+- Turns: 2 · New chat: yes
+- I Checked: http://127.0.0.1:8000/ working passes all Checks. http://127.0.0.1:8000/docs#/ - still shows health,models, echo and chat.
+- Next time: review plan carefully and follow along with changes
