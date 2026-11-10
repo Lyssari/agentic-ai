@@ -1,6 +1,6 @@
 ## Page Plan
 
-- [ ] Step 1: Confirm page serving and existing routes. Check that / serves the page and /static serves its assets. If the root page route is not already configured, add page serving in main.py without changing /health, /echo, /models, or /chat.
+- [x] Step 1: Confirm page serving and existing routes. Check that / serves the page and /static serves its assets. If the root page route is not already configured, add page serving in main.py without changing /health, /echo, /models, or /chat.
 Files: main.py only if needed; otherwise no change
 Check: Open http://127.0.0.1:8000/ and confirm the page loads. Open /docs and confirm /health, /echo, /models, and /chat are still listed.
 
