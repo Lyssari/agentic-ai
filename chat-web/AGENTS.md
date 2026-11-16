@@ -20,6 +20,11 @@ Python 3, FastAPI, uvicorn.
 Activate the venv, then: uvicorn main:app --reload
 Test bench: http://127.0.0.1:8000/docs
 
+## Testing
+- Tests live in tests/ and run with: python -m pytest (from the chat-web folder).
+- Tests never call the real Ollama. Fake every call main.py makes to Ollama.
+- Each test checks one behavior from docs/test-plan.md and checks the response body, not just the status code.
+
 ## Rules
 - Never put API keys, passwords, or tokens in any file.
 - Don't add a dependency without asking me first.
