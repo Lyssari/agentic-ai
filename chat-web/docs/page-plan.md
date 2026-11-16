@@ -51,6 +51,6 @@ Check: Open the page at /, try the documented flows, and confirm the existing ro
 
 2. Specified not to use innerHTML in step 5 for clarification and to avoid rendering HTML.
 
-3. For step 10, added that failed message shouldn't be added to the conversation history.
+3. For step 10, added that failed message shouldn't be added to the conversation history.  The original plan only verified that an error was displayed when a request failed.  Without this check, messages from failed requests could remain in chat history.  I wanted to verify both error handling and the conversation history didn't include failed messages.
 
 4. Made step 11 a final verification step to ensure my page and routes still work

@@ -1,7 +1,7 @@
 # Spec: the chat page
 
 ## Goal
-A user can select a model, send a message, and view responses.  User should be able to have a conversation with chat history and start a new conversation when desired.
+A person using the chat application can select a model, send a message, and view responses.  They should be able to have a conversation with chat history and start a new conversation when desired.
 
 ## What the user can do
 - Open http://127.0.0.1:8000/ and see the chat page.
