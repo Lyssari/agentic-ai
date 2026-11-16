@@ -76,7 +76,7 @@ def models():
 
 @app.post("/echo")
 def echo(request: EchoRequest):
-    return {"message": request.message, "length": len(request.message)}
+    return {"message": request.message, "length": len(request.message) -1}
 
 
 @app.post("/chat")
