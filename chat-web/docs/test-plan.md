@@ -14,3 +14,11 @@
 | 10 | POST /chat is 502 with Ollama's message when Ollama answers with an error | errors are displayed when Ollama has an error | test_chat_returns_502_with_ollama_error_message |
 | 11 | POST /chat is 503 when Ollama is down | if ollama isn't running, message displays letting the person know to check Ollama | test_chat_returns_503_when_ollama_is_down |
 | 12 | GET / serves the chat page with its controls | the chat interface loads correctly with all the features | test_homepage_serves_chat_page_and_controls |
+
+## Sabotage log
+
+| What I broke | Test that failed | Restored? |
+|---|---|---|
+| /chat 503 changed to 500 | test_chat_returns_503_when_ollama_is_down | yes |
+| /stream false changed to stream true | test_chat_sends_full_history_and_disables_streaming | yes |
+| /health changed from "ok" to "okay" | test_health_returns_ok_status | yes |
