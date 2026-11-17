@@ -24,6 +24,8 @@ Test bench: http://127.0.0.1:8000/docs
 - Tests live in tests/ and run with: python -m pytest (from the chat-web folder).
 - Tests never call the real Ollama. Fake every call main.py makes to Ollama.
 - Each test checks one behavior from docs/test-plan.md and checks the response body, not just the status code.
+- Never edit or delete a test to make it pass. Fix the code, or stop and tell me why you think the test is wrong.
+- Don't add, remove, or change packages in requirements.txt unless I ask.
 
 ## Rules
 - Never put API keys, passwords, or tokens in any file.
@@ -39,3 +41,4 @@ Test bench: http://127.0.0.1:8000/docs
 - The application runs without errors
 - The expected output is returned 
 - Code changes are documented
+- python -m pytest passes.

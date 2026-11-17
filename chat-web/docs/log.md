@@ -165,3 +165,29 @@ Tell me how to check it. Don't commit.
 - Turns: 2 · New chat: yes
 - I Checked: http://127.0.0.1:8000/ working passes all Checks. http://127.0.0.1:8000/docs#/ - still shows health,models, echo and chat.
 - Next time: review plan carefully and follow along with changes
+
+## 2026-11-16 - Test Plan and Test Review
+- Branch: main
+- First prompt: Read docs/test-plan.md, docs/chat-spec.md, docs/page-spec.md, and AGENTS.md.
+Write pytest tests in tests/test_main.py that cover every row of the test plan,
+using FastAPI's TestClient. The tests must never call the real Ollama: fake the
+calls main.py makes to Ollama. Add pytest and httpx2 to requirements.txt.
+Don't change main.py or anything in static/. Run the tests with python -m pytest
+and show me the result. Don't commit.
+- Turns: 5 · New chat: yes
+- I checked: Verified 12 tests were created. Ran python -m pytest and confirmed all 12 passes. Quit Ollama and ran the tests again to verify all 12 still passed. Added test names to my test-plan
+- Next time: I should review tests carefully to understand better
+
+## 2026-11-16 - Test Validation and Sabotage Checks
+- Branch: main
+- First prompt: manual verification of tests
+- Turns 0 · New chat: no
+- I checked: I made changes to the application to create three bugs and tested that the errors were caught. Changed Ollama unavailable 503 to 500, changed stream false to true and "ok" to "okay". Confirmed that errors were caught and returning the file back passed all 12 tests again.
+- Next time: I should read my error messages to better understand
+
+## 2026-11-16 - Bug Hunt
+- Branch: bug-hunt
+- First prompt: The tests are failing. Make them pass.
+- Turns: 1 · New chat: yes
+- I checked: Created a bug in the length of message by adding -1 at the end. Tested that it failed that test. Pushing to github showed a red x in actions.  Observed that Codex fixed my length line by removing the -1 and it replaced httpx2 with httpx in my requirements.txt.  Observed that the agent did not touch the tests.  I commited the fix and checked gitHub Actions to observe that it had a green checkmark.
+- Next time: I should observe the diff carefully to make sure I understand everything that the agent changed
