@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction C — Bright ideas</title>
+  <style>
+    :root { color-scheme:light; --ink:#24224a; --muted:#737298; --purple:#684be5; --pink:#ff6588; --yellow:#ffe66f; --mint:#b8f2d0; --cream:#fffaf1; --lilac:#f0edff; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#f3f0ff; }
+    button, select, textarea { font:inherit; }
+    .page { min-height:100vh; padding:25px; }
+    .frame { width:min(1120px,100%); min-height:calc(100vh - 50px); margin:auto; display:grid; grid-template-columns:270px minmax(0,1fr); background:var(--cream); border:3px solid var(--ink); border-radius:23px; overflow:hidden; box-shadow:8px 8px 0 var(--ink); }
+    aside { padding:25px 21px; background:var(--yellow); border-right:3px solid var(--ink); display:flex; flex-direction:column; }
+    .logo-row { display:flex; align-items:center; gap:11px; margin-bottom:31px; }
+    .logo { width:40px; height:40px; display:grid; place-items:center; border:3px solid var(--ink); border-radius:14px 14px 14px 4px; background:var(--pink); color:white; font-size:23px; font-weight:900; transform:rotate(-5deg); }
+    .brand { font-size:16px; line-height:1.05; font-weight:900; letter-spacing:-.04em; }
+    .brand small { display:block; margin-top:5px; color:#645c80; font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .welcome { padding:16px 14px; border:2px solid var(--ink); border-radius:16px; background:#fff; transform:rotate(-1deg); }
+    .welcome .eyebrow { color:var(--pink); font-size:10px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+    .welcome h1 { margin:8px 0 7px; font-size:22px; line-height:1.08; letter-spacing:-.05em; }
+    .welcome p { margin:0; color:#686688; font-size:12px; line-height:1.45; }
+    .new-chat { width:100%; margin-top:20px; padding:11px 12px; color:#fff; background:var(--purple); border:2px solid var(--ink); border-radius:11px; text-align:left; font-size:12px; font-weight:800; box-shadow:3px 3px 0 var(--ink); }
+    .side-note { margin-top:auto; padding:13px 12px; background:var(--mint); border:2px solid var(--ink); border-radius:12px; color:#3c4b46; font-size:10px; line-height:1.5; }
+    .side-note strong { color:var(--ink); }
+    main { min-width:0; display:flex; flex-direction:column; padding:22px 29px 25px; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-bottom:17px; border-bottom:2px dashed #d7d2eb; }
+    .title { font-size:15px; font-weight:900; letter-spacing:-.03em; }
+    .title span { display:block; margin-top:4px; color:var(--muted); font-size:10px; font-weight:600; letter-spacing:0; }
+    .settings { display:flex; flex-wrap:wrap; gap:8px; }
+    .setting { padding:6px 9px; background:#fff; border:2px solid var(--ink); border-radius:10px; box-shadow:2px 2px 0 var(--ink); }
+    .setting label { margin-right:4px; color:#79759a; font-size:9px; font-weight:800; text-transform:uppercase; }
+    .setting select { max-width:132px; border:0; outline:0; background:transparent; color:var(--ink); font-size:10px; font-weight:800; }
+    .conversation { flex:1; display:grid; align-content:center; gap:15px; padding:19px 0; }
+    .message { display:flex; gap:10px; align-items:flex-end; max-width:82%; }
+    .message.user { justify-self:end; flex-direction:row-reverse; }
+    .avatar { width:32px; height:32px; flex:0 0 32px; display:grid; place-items:center; border:2px solid var(--ink); border-radius:50%; color:var(--ink); background:var(--mint); font-size:12px; font-weight:900; }
+    .user .avatar { background:var(--pink); color:white; }
+    .balloon { padding:11px 13px; border:2px solid var(--ink); border-radius:15px 15px 15px 4px; background:#fff; box-shadow:3px 3px 0 var(--ink); }
+    .user .balloon { border-radius:15px 15px 4px 15px; background:var(--lilac); }
+    .speaker { display:block; margin-bottom:4px; color:#817da2; font-size:9px; font-weight:800; }
+    .user .speaker { text-align:right; color:#96708d; }
+    .balloon p { margin:0; font-size:12px; line-height:1.5; }
+    .balloon p + p { margin-top:6px; }
+    .balloon code { padding:2px 4px; background:#eeeaff; border-radius:4px; color:#553bc2; font-size:10px; }
+    .composer { margin-top:5px; padding:11px; background:#fff; border:2px solid var(--ink); border-radius:15px; box-shadow:4px 4px 0 var(--ink); }
+    textarea { display:block; width:100%; height:46px; resize:none; padding:2px; border:0; outline:0; color:var(--ink); background:transparent; font-size:12px; }
+    textarea::placeholder { color:#9a96b5; }
+    .composer-foot { display:flex; align-items:center; justify-content:space-between; }
+    .hint { color:#9691ad; font-size:9px; }
+    .send { padding:8px 15px; color:#fff; background:var(--pink); border:2px solid var(--ink); border-radius:10px; font-size:11px; font-weight:900; box-shadow:2px 2px 0 var(--ink); }
+    @media(max-width:760px) { .page { padding:10px; } .frame { grid-template-columns:1fr; min-height:calc(100vh - 20px); } aside { padding:16px; border-right:0; border-bottom:3px solid var(--ink); } .logo-row { margin-bottom:15px; } .welcome { display:none; } .new-chat { margin-top:0; } .side-note { display:none; } main { padding:17px; } .top { align-items:flex-start; flex-direction:column; } .conversation { align-content:start; } .message { max-width:95%; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="frame">
+      <aside>
+        <div class="logo-row"><span class="logo" aria-hidden="true">✦</span><div class="brand">Brightside<small>study buddy</small></div></div>
+        <div class="welcome"><div class="eyebrow">Hey, Jacob!</div><h1>Big questions welcome.</h1><p>Learn at your pace. We’ll make the tricky bits click.</p></div>
+        <button class="new-chat" type="button">＋ &nbsp;Start a new chat</button>
+        <div class="side-note"><strong>Little tip</strong><br>Pick an explanation level that feels right today. You can switch as you learn.</div>
+      </aside>
+      <main>
+        <header class="top">
+          <div class="title">FastAPI, one step at a time <span>A friendly coding session · 4 messages</span></div>
+          <div class="settings" aria-label="Chat settings">
+            <div class="setting"><label for="model">Model</label><select id="model"><option selected>llama3.2:3b</option><option>mistral:7b</option></select></div>
+            <div class="setting"><label for="level">Level</label><select id="level"><option selected>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+          </div>
+        </header>
+        <section class="conversation" aria-label="Conversation">
+          <article class="message user"><span class="avatar" aria-hidden="true">J</span><div class="balloon"><span class="speaker">JACOB</span><p>I’m learning FastAPI. What does <code>@app.post("/echo")</code> do?</p></div></article>
+          <article class="message assistant"><span class="avatar" aria-hidden="true">✦</span><div class="balloon"><span class="speaker">YOUR STUDY BUDDY</span><p>That line puts a little sign on your function: “Send POST requests for <code>/echo</code> here!”</p><p>FastAPI checks the method and address, then calls the function underneath.</p></div></article>
+          <article class="message user"><span class="avatar" aria-hidden="true">J</span><div class="balloon"><span class="speaker">JACOB</span><p>Does my Pydantic model check the message too?</p></div></article>
+          <article class="message assistant"><span class="avatar" aria-hidden="true">✦</span><div class="balloon"><span class="speaker">YOUR STUDY BUDDY</span><p>Yep! It’s like a little checklist for the incoming data. If <code>message</code> should be text, the model checks that before your route gets to work.</p></div></article>
+        </section>
+        <form class="composer" aria-label="Write a message">
+          <textarea aria-label="Message" placeholder="What are you curious about? ✨"></textarea>
+          <div class="composer-foot"><span class="hint">Enter to send · Shift + Enter for a new line</span><button class="send" type="button">Send it! &nbsp;↗</button></div>
+        </form>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

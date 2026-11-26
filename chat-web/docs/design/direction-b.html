@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direction B — Night desk</title>
+  <style>
+    :root { color-scheme: dark; --bg:#111315; --panel:#191c1f; --panel-2:#202428; --line:#303539; --ink:#e8ece7; --muted:#8c9692; --green:#b6f36b; --green-d:#26351c; font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-size:13px; }
+    button, select, textarea { font:inherit; }
+    .shell { min-height:100vh; display:grid; grid-template-columns:224px minmax(0,1fr); }
+    aside { padding:20px 14px; border-right:1px solid var(--line); background:#151719; display:flex; flex-direction:column; }
+    .brand { display:flex; align-items:center; gap:10px; padding:0 9px 22px; color:#f1f4ed; font:600 14px/1.2 system-ui,sans-serif; letter-spacing:-.02em; }
+    .brand-mark { display:grid; place-items:center; width:25px; height:25px; border-radius:7px; background:var(--green); color:#17200f; font-size:14px; }
+    .new-chat { width:100%; padding:10px 11px; text-align:left; color:var(--ink); background:var(--panel-2); border:1px solid #3a4044; border-radius:6px; font-size:11px; }
+    .side-label { margin:25px 9px 9px; color:#707a75; font-size:9px; letter-spacing:.13em; text-transform:uppercase; }
+    .history { padding:9px; color:#c5ccc6; background:#202420; border-left:2px solid var(--green); border-radius:2px; font-size:10px; line-height:1.5; }
+    .history small { display:block; margin-top:4px; color:#78817c; font-size:9px; }
+    .side-foot { margin-top:auto; padding:12px 9px 0; border-top:1px solid var(--line); color:#737d78; font-size:9px; line-height:1.6; }
+    .main { min-width:0; display:flex; flex-direction:column; }
+    .bar { height:54px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; border-bottom:1px solid var(--line); background:var(--bg); }
+    .crumb { color:#818a85; font-size:10px; letter-spacing:.02em; }
+    .crumb strong { color:#dce2dc; font-weight:500; }
+    .status { color:#9ba69f; font-size:9px; }
+    .status i { display:inline-block; width:6px; height:6px; margin-right:7px; border-radius:50%; background:var(--green); vertical-align:1px; }
+    .work { width:min(760px, calc(100% - 48px)); margin:0 auto; flex:1; display:flex; flex-direction:column; padding:24px 0 20px; }
+    .toolbar { display:flex; align-items:center; gap:8px; padding-bottom:17px; border-bottom:1px solid #282d30; }
+    .tool { display:flex; align-items:center; gap:7px; padding:6px 9px; background:var(--panel); border:1px solid var(--line); border-radius:4px; }
+    .tool label { color:#818b85; font-size:9px; text-transform:uppercase; letter-spacing:.07em; }
+    .tool select { max-width:150px; color:#dce3dd; background:transparent; border:0; outline:0; font-size:10px; }
+    .tool.level { margin-left:auto; border-color:#48563c; }
+    .tool.level label { color:#a5c887; }
+    .messages { display:grid; gap:17px; padding:22px 0; }
+    .msg { display:grid; grid-template-columns:62px minmax(0,1fr); gap:14px; line-height:1.65; }
+    .who { padding-top:2px; color:#7f8a84; font-size:9px; text-transform:uppercase; letter-spacing:.05em; }
+    .who.user { color:var(--green); }
+    .text { color:#d4dad5; font-size:12px; }
+    .text p { margin:0 0 7px; }
+    .text p:last-child { margin-bottom:0; }
+    .text code { padding:2px 5px; color:#d8f4b5; background:#242a22; border:1px solid #333a30; border-radius:3px; font-size:10px; }
+    .reply { padding:11px 13px; background:#171a1c; border:1px solid #292e31; border-radius:4px; }
+    .code-note { display:inline-block; margin-top:5px; padding:4px 7px; color:#9ba59e; background:#202427; border-radius:3px; font-size:9px; }
+    .composer { margin-top:auto; padding:10px; background:var(--panel); border:1px solid #3b4245; border-radius:6px; }
+    textarea { width:100%; min-height:51px; display:block; resize:vertical; padding:4px; color:var(--ink); background:transparent; border:0; outline:0; font-size:11px; }
+    textarea::placeholder { color:#727d77; }
+    .compose-foot { display:flex; align-items:center; justify-content:space-between; padding-top:8px; border-top:1px solid #2d3336; }
+    .hint { color:#77827c; font-size:9px; }
+    .send { padding:7px 12px; color:#18210f; background:var(--green); border:0; border-radius:4px; font-size:10px; font-weight:700; }
+    @media (max-width:700px) { .shell { grid-template-columns:1fr; } aside { display:none; } .bar { padding:0 17px; } .work { width:calc(100% - 32px); padding-top:18px; } .msg { grid-template-columns:48px minmax(0,1fr); gap:9px; } .toolbar { flex-wrap:wrap; } .tool.level { margin-left:0; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><span class="brand-mark">✳</span> study / chat</div>
+      <button class="new-chat" type="button">＋ &nbsp;New chat</button>
+      <div class="side-label">Recent</div>
+      <div class="history">FastAPI route basics<small>Today · 4 messages</small></div>
+      <div class="side-foot">LOCAL SESSION<br>Conversation stays in this browser.</div>
+    </aside>
+    <section class="main">
+      <header class="bar"><div class="crumb">WORKSPACE&nbsp; / &nbsp;<strong>FastAPI route basics</strong></div><div class="status"><i></i> READY</div></header>
+      <main class="work">
+        <div class="toolbar" aria-label="Chat settings">
+          <div class="tool"><label for="model">Model</label><select id="model"><option selected>llama3.2:3b</option><option>mistral:7b</option></select></div>
+          <div class="tool level"><label for="level">Explain</label><select id="level"><option selected>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
+        </div>
+        <section class="messages" aria-label="Conversation">
+          <article class="msg"><div class="who user">Jacob · 09:41</div><div class="text">I’m learning FastAPI. What does <code>@app.post("/echo")</code> do?</div></article>
+          <article class="msg"><div class="who">Assistant</div><div class="text reply"><p>It registers the function below it as the handler for POST requests sent to <code>/echo</code>.</p><p>In plain terms: FastAPI sees the address and method, then routes that request to your function.</p><span class="code-note">POST + /echo → your route function</span></div></article>
+          <article class="msg"><div class="who user">Jacob · 09:43</div><div class="text">So where does the request model fit in?</div></article>
+          <article class="msg"><div class="who">Assistant</div><div class="text reply"><p>The model defines what the incoming JSON should look like. A field typed as <code>str</code> must contain text; FastAPI validates it before calling your route.</p></div></article>
+        </section>
+        <form class="composer" aria-label="Write a message">
+          <textarea aria-label="Message" placeholder="Ask one clear question..."></textarea>
+          <div class="compose-foot"><span class="hint">↵ send &nbsp; · &nbsp; shift + ↵ newline</span><button class="send" type="button">SEND&nbsp; ↗</button></div>
+        </form>
+      </main>
+    </section>
+  </div>
+</body>
+</html>
