@@ -191,3 +191,19 @@ and show me the result. Don't commit.
 - Turns: 1 · New chat: yes
 - I checked: Created a bug in the length of message by adding -1 at the end. Tested that it failed that test. Pushing to github showed a red x in actions.  Observed that Codex fixed my length line by removing the -1 and it replaced httpx2 with httpx in my requirements.txt.  Observed that the agent did not touch the tests.  I commited the fix and checked gitHub Actions to observe that it had a green checkmark. Files changed where main.py and requirements.txt. It did not change a test. It verified that all 12 tests pass. It had an explanation beyond just saying it was fixed. It swapped httpx2 back to httpx in requirements.txt which I didn't ask it to.  For a verdict, I would merge the change because it fixed the code and left the testing okay with all tests passing.  I would still inspect unexpected changes to requirements.txt before merging.
 - Next time: I should observe the diff carefully to make sure I understand everything that the agent changed
+
+## 2026-11-25 - Three Directions
+- Branch: design
+- First prompt: Read docs/product-brief.md and docs/page-spec.md. Make three static mockups of the chat page:
+docs/design/direction-a.html, direction-b.html, and direction-c.html.
+Each is one self-contained HTML file with a few sample messages from my user's real use,
+the model picker, the message box, Send, New chat, and a control for my add-on.
+No JavaScript, nothing loaded from other websites, system fonts only.
+Make them genuinely different directions, not color swaps. Change the layout, type, density, and mood:
+A: clean, easy font, white space
+B: dark, compact, focused
+C: fun, bright, friendly
+Don't change anything outside docs/design/. Don't commit.
+ Turns: 1 · New chat: yes
+ - I checked: I checked the html files that were added by codex and compared the layout, colors and formatting.  I checked that A had a clean look with lots of white space.  I checked that B was dark and compact.  I checked that C used bright fun colors and had a friendly format.
+ - Next time I will use better word choices like contrast when describing the look I want.
