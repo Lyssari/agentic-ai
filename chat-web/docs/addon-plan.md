@@ -1,0 +1,19 @@
+Step-by-step plan
+1. Write the acceptance tests first. Add rows to [docs/test-plan.md](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/docs/test-plan.md) for the explanation-level control, its choices and default, and New chat’s reset behavior. In [tests/test_main.py](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/tests/test_main.py), extend the homepage test to check that the control and its three options are served.
+   Check: Run the focused homepage test and confirm it fails because the control is not present yet.
+2. Add the explanation-level picker. In [static/index.html](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/index.html), add a labeled select with Beginner, Intermediate, and Advanced options; select Intermediate by default. Keep the model picker and existing message controls.
+   Check: The homepage test passes. In the browser, confirm the picker has an accessible label, all three choices, and Intermediate selected initially.
+3. Apply the design to the page and new picker. In [static/style.css](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/style.css), use the design’s colors, type, spacing, message styles, button and focus states; make the explanation picker match the model picker. Set the phone layout breakpoint to under 600px and keep the controls from scrolling sideways.
+   Check: Inspect the page at desktop and phone widths, and tab through the controls to check the visible focus ring and readable contrast.
+4. Send the selected level with each chat request. In [static/app.js](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/app.js), map each level to a clear instruction for the model and include that instruction as a system message before the conversation history in each /chat request. Use Intermediate when the selection is empty or invalid. Keep the user’s conversation history in the browser.
+   Tests to add: In tests/test_main.py, add a focused test confirming /chat accepts and forwards a system message to the mocked Ollama call.
+   Check: Run that test, then use the browser to send one message at each level and inspect the request payload and replies. Confirm the selected model and prior conversation messages are still sent.
+5. Reset the level when starting a new chat. Update static/app.js so New chat clears the displayed and sent history and returns the explanation picker to Intermediate.
+   Tests to add: Add the New chat reset case to the browser acceptance checks in docs/test-plan.md; the existing Python tests do not exercise browser interactions.
+   Check: Choose another level, send a message, then select New chat. Confirm the conversation is empty, Intermediate is selected, and a follow-up request contains no earlier conversation messages.
+6. Check message rendering and request states. Preserve textContent rendering, Enter-to-send, Shift+Enter for a newline, and the existing busy and error handling in static/app.js. Add or clarify the corresponding browser acceptance cases in docs/test-plan.md.
+   Check: Send text containing <i>hi</i> and confirm it displays literally; confirm Send is disabled while waiting; stop Ollama and confirm a readable error appears without adding the failed message, then restart Ollama and confirm sending works.
+7. Run the full regression and acceptance checks. Keep [main.py](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/main.py) unchanged; it already serves the page and static files, supports conversation history, and accepts system messages. Run python -m pytest from chat-web, then walk through the add-on’s browser acceptance cases.
+   Check: Confirm existing /health, /echo, /models, and /chat tests still pass, and verify the browser cases for model loading, all three levels, recall within a conversation, reset, plain-text rendering, busy state, and Ollama errors.
+
+   
