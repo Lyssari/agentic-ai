@@ -7,7 +7,7 @@
 | --surface | #fffaf1 | model messages, inputs | |
 | --text | #24224A | all body text | 14.65:1 on --bg, 15.52:1 on --surface |
 | --muted | #737298 | small labels, hints | 5.71:1 on --bg |
-| --accent | #2ff6588 | Send button, links, focus ring | 7.64:1 on --bg |
+| --accent | #ff6588 | Send button, links, focus ring | 7.64:1 on --bg |
 | --on-accent | #fffaf1 | text on --accent | 8.10:1 on --accent |
 | --user | #24224a | my messages | --text is 13.23:1 on it |
 | --error-bg | #FDECEC | error message background | |
