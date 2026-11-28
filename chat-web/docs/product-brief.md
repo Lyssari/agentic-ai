@@ -12,3 +12,4 @@ Right now every chat starts with generic assistance in responses that is sometim
 
 ## Risks
 - I don't know yet how the explanation level can be set to reach the model on every chat.  I'll find out more in the spec.
+- Analyze page load started with a score of 100.  There is risk of this score dropping often because of color contrast when restyling happens.
