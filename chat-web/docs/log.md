@@ -207,3 +207,13 @@ Don't change anything outside docs/design/. Don't commit.
  Turns: 1 · New chat: yes
  - I checked: I checked the html files that were added by codex and compared the layout, colors and formatting.  I checked that A had a clean look with lots of white space.  I checked that B was dark and compact.  I checked that C used bright fun colors and had a friendly format.
  - Next time I will use better word choices like contrast when describing the look I want.
+
+ ## 2026-11-27 - Add-on Plan
+ - Branch: main
+ - First prompt: Read docs/addon-spec.md, docs/design.md, and AGENTS.md. Write a step-by-step plan to build this add-on:
+a numbered list of small steps. For each step, say what changes, which files,
+and how I can check it worked before going on. Include the tests to write in the steps they belong to.
+Don't write any code and don't change any files.
+ Turns: 1 · New chat: yes
+ - I checked: I reviewed the initial plan and commited it.  I reviewed the plan using module 7 questions and revised the plan moving styling up on the list.  I implemented review notes.
+ - Next time I will apply styling earlier on as a step near the beginning.

@@ -1,23 +1,23 @@
-# add on Spec: the explanation level (Beginner, Intermediate, Advanced)
+# addon Spec: the explanation level (Beginner, Intermediate, Advanced)
 
 ## Goal
-A person using the chat application can select an Explanation Level (Beginner, Intermediate, Advanced), send a message, and view responses that coorospond to their chosen difficulty level.  They should be able to have a conversation with chat history and start a new conversation under a different explanation level when desired.
+A person using the chat application can select an Explanation Level (Beginner, Intermediate, Advanced), send a message, and view responses that coorespond to their chosen difficulty level.  The user should be able to have a conversation with chat history and start a new conversation under a different explanation level when desired.
 
 ## What the user can do
 - Open http://127.0.0.1:8000/ and see the chat page.
 - Pick a model from a list of installed models (from GET /models).
 - Pick an explanation level for Beginner, Intermediate, or Advanced.
 - Type a message and send it with the Send button or the Enter key (Shift+Enter makes a new line).
-- See their message, then the model's reply which reflects their chosen explanation level of difficulty.
+- See their message, then the model's reply which the response reflects their chosen explanation level of difficulty in either Beginner, Intermediate or an Advanced level of difficulty to understand.
 - Keep chatting: the page remembers the conversation and sends the whole history to POST /chat each time.
 - Start over with a New chat button that clears the conversation.
-- Start over with a different explanation level of difficulty that gives responses that are beginner level, intermediate level or advanced level depending on the user's choice.
+- Start over with the default of Intermediate or if chosen, a different explanation level of difficulty that gives responses that are beginner level, intermediate level or advanced level depending on the user's choice.
 
 ## Behavior details
 - While waiting for a reply, the Send button is disabled and the page shows that it's working.
 - If /chat returns an error (for example 503 when Ollama is quit), show the error's message on the page in plain words. The failed message is not added to the conversation.
 - All message text is shown as plain text: a message like <i>hi</i> appears with the tags visible.
-- When an explanation level of Beginner is chosen, the response will use simple language, avoid technical jargon when possible and use easily understood responses similar to that of a 5th grader.
+- When an explanation level of Beginner is chosen, the response will use simple language, avoid technical jargon when possible and use easily understood responses similar to that of a 5th grader with simple examples.
 - When an explanation level of Intermediate is chosen, the response will include moderate detail as if the user has some familiarity to the topic, it should have some technical concepts easily understood within the field of interest.
 - When an explanation level of Advanced is chosen, the response will provide detailed and technical explanations that reflect what someone deep in the field would understand.
 - When no explanation level is chosen, the response will default to intermediate.
