@@ -37,6 +37,10 @@ Keeping conversations after a page reload, streaming replies, user accounts, sty
 - Opening http://127.0.0.1:8000/ shows the chat page
 - installed models show in the model list
 - the explanation levels of Beginner, Intermediate and Advanced show in the explanation list.
+- POST /chat includes the selected explanation level in the request body
+- POST /chat with level "beginner" sends Ollama a system message with the beginner instructions
+- POST /chat with level "Intermediate" sends Ollama a system message with the intermediate instructions
+- POST /chat with level "Advanced" sends Ollama a system message with the advanced instructions
 - when typing a message and pressing enter, the message appears with a reply that cooresponds to the chosen explanation level of Beginner, Intermediate or Advanced.
 - when sending information then asking to recall that information the reply knows
 - when selecting new chat, the conversation clears and asking for earlier information it can't recall that information anymore

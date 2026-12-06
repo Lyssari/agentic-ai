@@ -3,15 +3,15 @@
 ## Colors
 | Token | Hex | Job | Contrast |
 |---|---|---|---|
-| --bg | #f3f0ff | page background | |
+| --bg | #f0edff | page background | |
 | --surface | #fffaf1 | model messages, inputs | |
-| --text | #24224A | all body text | 14.65:1 on --bg, 15.52:1 on --surface |
-| --muted | #737298 | small labels, hints | 5.71:1 on --bg |
-| --accent | #ff6588 | Send button, links, focus ring | 7.64:1 on --bg |
-| --on-accent | #fffaf1 | text on --accent | 8.10:1 on --accent |
-| --user | #24224a | my messages | --text is 13.23:1 on it |
+| --text | #24224A | all body text | 13.01:1 on --bg, 14.39:1 on --surface |
+| --muted | #565575 | small labels, hints | 6.18:1 on --bg |
+| --accent | #b03060 | Send button, links, focus ring | 5.31:1 on --bg |
+| --on-accent | #fffaf1 | text on --accent | 5.87:1 on --accent |
+| --user | #24224a | text on user messages | --text is 13.01:1 on --bg |
 | --error-bg | #FDECEC | error message background | |
-| --error-text | #9B1C1C | error message text | 7.14:1 on --error-bg |
+| --error-text | #9B1C1C | error message text | 7.13:1 on --error-bg |
 | --border | #000000 | lines and outlines | |
 
 ## Type
