@@ -236,5 +236,12 @@ Don't write any code and don't change any files.
 - Branch: addon
 - First prompt: Write the acceptance tests first. Add rows to [docs/test-plan.md](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/docs/test-plan.md) for the explanation-level control, its choices and default, and New chat’s reset behavior. In [tests/test_main.py](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/tests/test_main.py), extend the homepage test to check that the control and its three options are served.
 - Turns: 1 · New chat: yes
-I checked: Ran the focused homepage test and confirmed it fails because the control is not in the current page yet.
+- I checked: Ran the focused homepage test and confirmed it fails because the control is not in the current page yet.
 - Next time: I will read over changes to better understand
+
+## 2026-12-05 - Add the Explanation-Level Picker
+- Branch: addon
+- First prompt: Add the explanation-level picker. In [static/index.html](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/index.html), add a labeled select with Beginner, Intermediate, and Advanced options; select Intermediate by default.  In static/style.css, match the explanation-level picker's style to match the model picker.  Keep the model picker and existing message controls.
+- Turns: 1 · New chat: yes
+- I checked: checked that the labeled explanation-level picker with Beginner, Intermediate, and Advanced options were added and styled to match the model picker. The focused homepage test and full pytest suite passed (12 tests).
+- Next time: I will read over my chekcs first because the agent made a change to it
