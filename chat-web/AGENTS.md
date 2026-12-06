@@ -36,6 +36,10 @@ Test bench: http://127.0.0.1:8000/docs
 - Verify that existing routes continue working when adding new functionality.
 - Read AGENTS.md and any referenced project documentation before making code changes.
 
+## Design
+- Follow docs/design.md for every style change. Use its CSS variables; don't invent new colors or sizes.
+- Every new control has visible hover, focus, and disabled states.
+
 ## Done means
 - Application has been tested in /docs 
 - The application runs without errors
