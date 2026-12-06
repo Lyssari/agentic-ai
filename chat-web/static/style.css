@@ -1,8 +1,19 @@
 :root {
   color-scheme: light;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #1f2937;
-  background: #f3f6fa;
+  --bg: #f0edff;
+  --surface: #fffaf1;
+  --text: #24224a;
+  --muted: #565575;
+  --accent: #b03060;
+  --on-accent: #fffaf1;
+  --user: #24224a;
+  --error-bg: #fdecec;
+  --error-text: #9b1c1c;
+  --border: #000000;
+  --accent-hover: color-mix(in srgb, var(--accent) 92%, black);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -12,67 +23,85 @@
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  padding: 2rem 1rem;
+  padding: 32px 16px;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
 }
 
 main {
   width: min(100%, 48rem);
+  min-width: 0;
   margin: 0 auto;
-  padding: clamp(1.25rem, 5vw, 2.5rem);
-  background: #fff;
-  border: 1px solid #dbe3ed;
-  border-radius: 1rem;
-  box-shadow: 0 1rem 2.5rem rgb(31 41 55 / 8%);
+  padding: 24px;
 }
 
 h1 {
-  margin: 0 0 1.5rem;
-  color: #123253;
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
-  line-height: 1.2;
+  margin: 0 0 24px;
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-hover);
 }
 
 section[aria-label="Conversation"] {
-  margin-bottom: 1.5rem;
+  margin-bottom: 24px;
 }
 
 #conversation {
-  min-height: 18rem;
-  max-height: 55vh;
-  overflow-y: auto;
   display: flex;
+  min-width: 0;
+  min-height: 288px;
+  max-height: 55vh;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 0.75rem;
-  background: #f8fafc;
+  gap: 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
   overflow-wrap: anywhere;
 }
 
 .message {
-  max-width: 85%;
-  padding: 0.75rem 1rem;
-  border-radius: 0.75rem;
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
 }
 
 .message--user {
   align-self: flex-end;
-  background: #e7f1fc;
+  background: var(--user);
+  color: var(--on-accent);
 }
 
 .message--assistant {
   align-self: flex-start;
-  background: #e2e8f0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
 }
 
 .message__speaker {
-  margin: 0 0 0.25rem;
-  color: #475569;
-  font-size: 0.8rem;
+  margin: 0 0 4px;
+  color: inherit;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -82,91 +111,133 @@ section[aria-label="Conversation"] {
 }
 
 #conversation:empty::before {
-  color: #64748b;
+  color: var(--muted);
   content: "Your conversation will appear here.";
 }
 
 section[aria-label="Message controls"] {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
   align-items: center;
 }
 
 label {
-  color: #334155;
+  color: var(--muted);
+  font-size: 14px;
   font-weight: 600;
 }
 
-#model-select,
-#message-input {
-  grid-column: 1 / -1;
-  width: 100%;
-  border: 1px solid #94a3b8;
-  border-radius: 0.5rem;
-  background: #fff;
-  color: #1f2937;
-  font: inherit;
+label[for="model-select"] {
+  grid-column: 1;
+  grid-row: 1;
 }
 
 #model-select {
-  min-height: 2.75rem;
-  padding: 0.5rem 0.75rem;
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* The add-on's second picker shares the model picker's row. */
+section[aria-label="Message controls"] label:not([for="model-select"]):not([for="message-input"]) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+section[aria-label="Message controls"] select:not(#model-select) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+label[for="message-input"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+select,
+#message-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+select {
+  min-height: 44px;
+  padding: 8px 12px;
 }
 
 #message-input {
-  min-height: 7rem;
-  padding: 0.75rem;
-  line-height: 1.5;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  min-height: 112px;
+  padding: 12px;
+  line-height: 1.55;
   resize: vertical;
 }
 
 #message-help {
   grid-column: 1 / -1;
-  margin: -0.25rem 0 0;
-  color: #64748b;
-  font-size: 0.9rem;
+  grid-row: 5;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 button {
-  min-height: 2.75rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid #0b5cab;
-  border-radius: 0.5rem;
-  background: #0b5cab;
-  color: #fff;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
-  background: #084b8c;
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+#send-button {
+  grid-column: 1;
+  grid-row: 6;
 }
 
 #new-chat-button {
-  border-color: #64748b;
-  background: #fff;
-  color: #334155;
+  grid-column: 2;
+  grid-row: 6;
+  background: transparent;
+  color: var(--accent);
 }
 
 #new-chat-button:hover:not(:disabled) {
-  background: #f1f5f9;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent-hover);
 }
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.5;
 }
 
-:focus-visible {
-  outline: 3px solid #f59e0b;
-  outline-offset: 3px;
+button:focus-visible,
+select:focus-visible,
+#message-input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 section[aria-label="Status and errors"] {
-  min-height: 1.5rem;
-  margin-top: 1rem;
+  min-height: 24px;
+  margin-top: 16px;
 }
 
 #status,
@@ -175,28 +246,104 @@ section[aria-label="Status and errors"] {
 }
 
 #status {
-  color: #475569;
+  color: var(--muted);
 }
 
 #error {
-  color: #b42318;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--error-bg);
+  color: var(--error-text);
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 599.98px) {
   body {
-    padding: 1rem 0.5rem;
+    padding: 24px 12px;
   }
 
   main {
-    border-radius: 0.75rem;
+    padding: 16px 12px;
   }
 
   section[aria-label="Message controls"] {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) max-content 76px;
+    gap: 8px;
   }
 
-  button {
-    width: 100%;
+  label[for="model-select"] {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  #model-select {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  section[aria-label="Message controls"] label:not([for="model-select"]):not([for="message-input"]),
+  section[aria-label="Message controls"] select:not(#model-select) {
+    grid-column: 1 / -1;
+  }
+
+  section[aria-label="Message controls"] label:not([for="model-select"]):not([for="message-input"]) {
+    grid-row: 3;
+  }
+
+  section[aria-label="Message controls"] select:not(#model-select) {
+    grid-row: 4;
+  }
+
+  label[for="message-input"] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  #message-input {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  #message-help {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  #send-button {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+  #new-chat-button {
+    grid-column: 3;
+    grid-row: 4;
+    width: 76px;
+    padding-right: 4px;
+    padding-left: 4px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  section[aria-label="Message controls"]:has(select:not(#model-select)) label[for="message-input"] {
+    grid-row: 5;
+  }
+
+  section[aria-label="Message controls"]:has(select:not(#model-select)) #message-input,
+  section[aria-label="Message controls"]:has(select:not(#model-select)) #send-button,
+  section[aria-label="Message controls"]:has(select:not(#model-select)) #new-chat-button {
+    grid-row: 6;
+  }
+
+  section[aria-label="Message controls"]:has(select:not(#model-select)) #message-help {
+    grid-row: 7;
+  }
+
+  section[aria-label="Message controls"]:has(select:not(#model-select)) label:not([for="model-select"]):not([for="message-input"]) {
+    grid-row: 3;
+  }
+
+  section[aria-label="Message controls"]:has(select:not(#model-select)) select:not(#model-select) {
+    grid-row: 4;
   }
 }

@@ -206,7 +206,7 @@ C: fun, bright, friendly
 Don't change anything outside docs/design/. Don't commit.
 - Turns: 1 · New chat: yes
 - I checked: I checked the html files that were added by codex and compared the layout, colors and formatting.  I checked that A had a clean look with lots of white space.  I checked that B was dark and compact.  I checked that C used bright fun colors and had a friendly format.
-- Next time I will use better word choices like contrast when describing the look I want.
+- Next time: I will use better word choices like contrast when describing the look I want.
 
  ## 2026-11-27 - Add-on Plan
  - Branch: main
@@ -216,10 +216,20 @@ and how I can check it worked before going on. Include the tests to write in the
 Don't write any code and don't change any files.
 - Turns: 1 · New chat: yes
 - I checked: I reviewed the initial plan and commited it.  I reviewed the plan using module 7 questions and revised the plan moving styling up on the list.  I implemented review notes.
-- Next time I will apply styling earlier on as a step near the beginning.
+- Next time: I will apply styling earlier on as a step near the beginning.
 
  ## 2026-12-05 - Verify Application State
  - Branch: addon
  - First prompt: Verify the current application state. Confirm page serving and existing routes. Confirm that the homepage loads, the model picker is present, chat function works with a response and prior testing still passes.
 - Turns: 1 · New chat: yes
 - I checked: ran python -m pytest and all 12 passed, confirmed page loads at http://127.0.0.1:8000/. Model picker populated, chat function worked. Checked /docs and confirm /health, /echo, /models, and /chat are still listed. Checked /docs and confirmed /health, /echo, /models, and /chat are still listed.
+- Next time: I will verify the current application state before starting any new code
+
+## 2026-12-05 - Apply Bright Ideas Design
+- Branch: addon
+- First prompt: Apply the design to the page and new picker. In [static/style.css](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/style.css), use the design’s colors, type, spacing, message styles, button and focus states. Set the phone layout breakpoint to under 600px and keep the controls from scrolling sideways.
+- Turns: 1 · New chat: yes
+- I checked: ran python -m pytest and all 12 passed, confirmed page loads at http://127.0.0.1:8000/. Inspected the page at desktop and phone widths, and tabbed through the controls successfully.
+- Next time: I will check that I can tab through controlls earlier on
+
+
