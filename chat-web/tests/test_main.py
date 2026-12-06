@@ -191,6 +191,11 @@ def test_homepage_serves_chat_page_and_controls(client):
     assert response.status_code == 200
     assert "Ollama Chat" in response.text
     assert 'id="model-select"' in response.text
+    assert '<label for="explanation-level-select">Explanation level</label>' in response.text
+    assert '<select id="explanation-level-select"' in response.text
+    assert '<option value="beginner">Beginner</option>' in response.text
+    assert '<option value="intermediate" selected>Intermediate</option>' in response.text
+    assert '<option value="advanced">Advanced</option>' in response.text
     assert 'id="conversation"' in response.text
     assert 'id="message-input"' in response.text
     assert 'id="send-button"' in response.text

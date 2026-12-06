@@ -14,6 +14,9 @@
 | 10 | POST /chat is 502 with Ollama's message when Ollama answers with an error | errors are displayed when Ollama has an error | test_chat_returns_502_with_ollama_error_message |
 | 11 | POST /chat is 503 when Ollama is down | if ollama isn't running, message displays letting the person know to check Ollama | test_chat_returns_503_when_ollama_is_down |
 | 12 | GET / serves the chat page with its controls | the chat interface loads correctly with all the features | test_homepage_serves_chat_page_and_controls |
+| 13 | GET / serves the explanation-level control | the explanation level has a visible label and is available on the chat page | test_homepage_serves_chat_page_and_controls |
+| 14 | Explanation-level control offers Beginner, Intermediate, and Advanced with Intermediate selected by default | all three explanation choices are available and Intermediate is initially selected | test_homepage_serves_chat_page_and_controls |
+| 15 | New chat resets the explanation level to Intermediate | after choosing another level and starting a new chat, the conversation is cleared and Intermediate is selected | browser acceptance check |
 
 ## Sabotage log
 

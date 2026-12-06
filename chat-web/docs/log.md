@@ -232,4 +232,9 @@ Don't write any code and don't change any files.
 - I checked: ran python -m pytest and all 12 passed, confirmed page loads at http://127.0.0.1:8000/. Inspected the page at desktop and phone widths, and tabbed through the controls successfully.
 - Next time: I will check that I can tab through controlls earlier on
 
-
+## 2026-12-05 - Write Acceptance Test
+- Branch: addon
+- First prompt: Write the acceptance tests first. Add rows to [docs/test-plan.md](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/docs/test-plan.md) for the explanation-level control, its choices and default, and New chat’s reset behavior. In [tests/test_main.py](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/tests/test_main.py), extend the homepage test to check that the control and its three options are served.
+- Turns: 1 · New chat: yes
+I checked: Ran the focused homepage test and confirmed it fails because the control is not in the current page yet.
+- Next time: I will read over changes to better understand
