@@ -267,3 +267,10 @@ Tests to add: Add the New chat reset case to the browser acceptance checks in do
 - Turns: 1 · New chat: yes
 - I checked: Passed all 13 tests. Sent text containing <i>hi</i> and confirmed it displayed literally; confirmed Send is disabled while waiting; stop Ollama, confirmed a readable error appears without adding the failed message, then restart Ollama, confirmed sending works.
 - Next time: I should review changes carefully to better understand
+
+## 2026 -12 -5 - Run the Full Regression and Acceptance Checks
+- Branch: addon
+- First prompt: Run the full regression and acceptance checks. Keep [main.py](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/main.py) unchanged; it already serves the page and static files, supports conversation history, and accepts system messages. Run python -m pytest from chat-web, then walk through the add-on’s browser acceptance cases.
+- Turns: 1 · New chat: yes
+- I checked: Passed all 13 tests. Confirmed existing /health, /echo, /models, and /chat tests still pass, and verified the browser cases for model loading, all three levels, recall within a conversation, reset, plain-text rendering, busy state, and Ollama errors.
+- Next time: I should review all changes that were made in building this feature
