@@ -244,4 +244,11 @@ Don't write any code and don't change any files.
 - First prompt: Add the explanation-level picker. In [static/index.html](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/index.html), add a labeled select with Beginner, Intermediate, and Advanced options; select Intermediate by default.  In static/style.css, match the explanation-level picker's style to match the model picker.  Keep the model picker and existing message controls.
 - Turns: 1 · New chat: yes
 - I checked: checked that the labeled explanation-level picker with Beginner, Intermediate, and Advanced options were added and styled to match the model picker. The focused homepage test and full pytest suite passed (12 tests).
-- Next time: I will read over my chekcs first because the agent made a change to it
+- Next time: I will read over my checks first because the agent made a change to it that I didn't ask it to
+
+## 2026-12-5 - Send the selected level with each chat request
+- Branch: addon
+- First prompt: Send the selected level with each chat request. In [static/app.js](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/app.js), map each level to a clear instruction for the model and include that instruction as a system message before the conversation history in each /chat request. Use Intermediate when the selection is empty or invalid. Keep the user’s conversation history in the browser. Tests to add: In tests/test_main.py, add a focused test confirming /chat accepts and forwards a system message to the mocked Ollama call.
+- Turns: 1 · New chat: yes
+- I checked: Passed 13 tests. Used the browser to send one message at each level and inspected the replies. Confirmed the selected model and prior conversation messages are still sent.  Sent a message with an empty or invalid selection to verify that an Intermediate response was received.
+- Next time: I will do more tests and revisions on the selected levels

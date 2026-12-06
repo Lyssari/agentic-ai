@@ -117,6 +117,32 @@ def test_chat_sends_full_history_and_disables_streaming(client, monkeypatch):
     assert captured["json"]["stream"] is False
 
 
+def test_chat_accepts_and_forwards_system_message(client, monkeypatch):
+    system_message = {
+        "role": "system",
+        "content": "Explain the answer in simple language.",
+    }
+    history = [system_message, {"role": "user", "content": "What is a loop?"}]
+    captured = {}
+
+    def fake_post(url, json, timeout):
+        captured["json"] = json
+        return FakeOllamaResponse(
+            {"model": "llama3.2:3b", "message": {"content": "A repeated action."}}
+        )
+
+    monkeypatch.setattr(main.requests, "post", fake_post)
+
+    response = client.post("/chat", json={"messages": history})
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "reply": "A repeated action.",
+        "model": "llama3.2:3b",
+    }
+    assert captured["json"]["messages"] == history
+
+
 def test_chat_uses_selected_model(client, monkeypatch):
     captured = {}
 

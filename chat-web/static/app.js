@@ -1,4 +1,5 @@
 const modelSelect = document.querySelector("#model-select");
+const explanationLevelSelect = document.querySelector("#explanation-level-select");
 const messageInput = document.querySelector("#message-input");
 const sendButton = document.querySelector("#send-button");
 const newChatButton = document.querySelector("#new-chat-button");
@@ -7,6 +8,12 @@ const errorMessage = document.querySelector("#error");
 const conversationElement = document.querySelector("#conversation");
 const conversation = [];
 let isSending = false;
+
+const explanationInstructions = {
+  beginner: "Explain the answer in simple, beginner-friendly language. Avoid jargon, define unfamiliar terms, and use clear examples.",
+  intermediate: "Explain the answer with moderate detail for someone familiar with the topic. Clarify technical concepts and show how they fit together.",
+  advanced: "Give a detailed, technically precise explanation for an expert. Include relevant nuance, assumptions, and specialized terminology.",
+};
 
 function renderConversation() {
   conversationElement.replaceChildren();
@@ -74,6 +81,13 @@ async function sendMessage() {
 
   const content = messageInput.value;
   const model = modelSelect.value;
+  const requestedLevel = explanationLevelSelect.value;
+  const instruction = Object.prototype.hasOwnProperty.call(
+    explanationInstructions,
+    requestedLevel,
+  )
+    ? explanationInstructions[requestedLevel]
+    : explanationInstructions.intermediate;
 
   if (!content.trim()) {
     return;
@@ -100,7 +114,11 @@ async function sendMessage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          messages: [...conversation, { role: "user", content }],
+          messages: [
+            { role: "system", content: instruction },
+            ...conversation,
+            { role: "user", content },
+          ],
           model,
         }),
       });
