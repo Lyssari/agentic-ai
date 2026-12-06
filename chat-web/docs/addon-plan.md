@@ -1,6 +1,6 @@
 ## Addon Plan
 
-- [] Step 1: Verify the current application state. Confirm page serving and existing routes. Confirm that the homepage loads, the model picker is present, chat function works with a response and prior testing still passes.
+- [x] Step 1: Verify the current application state. Confirm page serving and existing routes. Confirm that the homepage loads, the model picker is present, chat function works with a response and prior testing still passes.
 Check:  Run python -m pytest and confirm existing tests pass. Open http://127.0.0.1:8000/ and confirm the page loads. Open /docs and confirm /health, /echo, /models, and /chat are still listed.  Confirm the model picker is populated, send a chat message and confirm that there is a response.
 - [] Step 2: Apply the design to the page and new picker. In [static/style.css](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/style.css), use the design’s colors, type, spacing, message styles, button and focus states. Set the phone layout breakpoint to under 600px and keep the controls from scrolling sideways.
 Check: Inspect the page at desktop and phone widths, and tab through the controls to check the visible focus ring and readable contrast.
