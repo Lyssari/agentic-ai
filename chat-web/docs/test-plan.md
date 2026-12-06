@@ -16,7 +16,13 @@
 | 12 | GET / serves the chat page with its controls | the chat interface loads correctly with all the features | test_homepage_serves_chat_page_and_controls |
 | 13 | GET / serves the explanation-level control | the explanation level has a visible label and is available on the chat page | test_homepage_serves_chat_page_and_controls |
 | 14 | Explanation-level control offers Beginner, Intermediate, and Advanced with Intermediate selected by default | all three explanation choices are available and Intermediate is initially selected | test_homepage_serves_chat_page_and_controls |
-| 15 | New chat resets the explanation level to Intermediate | after choosing another level and starting a new chat, the conversation is cleared and Intermediate is selected | browser acceptance check |
+| 15 | New chat clears the conversation and resets the explanation level to Intermediate | after choosing another level and starting a new chat, the conversation is cleared, Intermediate is selected, and a follow-up request contains no earlier conversation messages | browser acceptance check |
+
+## Browser acceptance checks
+
+| Behavior | Steps | Expected result |
+|---|---|---|
+| New chat clears the conversation and resets the explanation level | Choose Advanced, send a message and wait for the reply, then select New chat. Send a follow-up message and inspect its `/chat` request payload. | The conversation display is empty after New chat, the explanation picker shows Intermediate, and the follow-up request has the Intermediate system instruction and only the follow-up user message, with no messages from the prior conversation. |
 
 ## Sabotage log
 

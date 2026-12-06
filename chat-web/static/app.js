@@ -165,6 +165,7 @@ sendButton.addEventListener("click", sendMessage);
 newChatButton.addEventListener("click", () => {
   conversation.length = 0;
   renderConversation();
+  explanationLevelSelect.value = "intermediate";
 });
 messageInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter" && !event.shiftKey) {
