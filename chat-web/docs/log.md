@@ -261,3 +261,9 @@ Tests to add: Add the New chat reset case to the browser acceptance checks in do
 - I checked: All 13 tests passed. I chose another level, sent a message, then selected New chat. Confirmed the conversation was empty, Intermediate was selected, and follow-up request contains no earlier conversation messages.
 - Next time: I should refresh my browser before testing
 
+## 2026-12-5 - Check Message Rendering and Request States
+- Branch: addon
+- First prompt: Check message rendering and request states. Preserve textContent rendering, Enter-to-send, Shift+Enter for a newline, and the existing busy and error handling in static/app.js. Add or clarify the corresponding browser acceptance cases in docs/test-plan.md.
+- Turns: 1 · New chat: yes
+- I checked: Passed all 13 tests. Sent text containing <i>hi</i> and confirmed it displayed literally; confirmed Send is disabled while waiting; stop Ollama, confirmed a readable error appears without adding the failed message, then restart Ollama, confirmed sending works.
+- Next time: I should review changes carefully to better understand

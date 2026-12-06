@@ -17,12 +17,18 @@
 | 13 | GET / serves the explanation-level control | the explanation level has a visible label and is available on the chat page | test_homepage_serves_chat_page_and_controls |
 | 14 | Explanation-level control offers Beginner, Intermediate, and Advanced with Intermediate selected by default | all three explanation choices are available and Intermediate is initially selected | test_homepage_serves_chat_page_and_controls |
 | 15 | New chat clears the conversation and resets the explanation level to Intermediate | after choosing another level and starting a new chat, the conversation is cleared, Intermediate is selected, and a follow-up request contains no earlier conversation messages | browser acceptance check |
+| 16 | Chat messages are rendered as plain text, and Enter sends while Shift+Enter inserts a newline | markup-looking text is displayed literally; Enter submits the message; Shift+Enter keeps the message in the input and adds a line break | browser acceptance check |
+| 17 | Chat controls show the busy state while a request is pending | while waiting for a reply, the status says Working... and Send and New chat are disabled; both buttons are enabled again when the request finishes | browser acceptance check |
+| 18 | Chat request errors are readable and recoverable | when Ollama is unavailable, an error is shown and the failed message is not added to the conversation; after Ollama starts again, a message can be sent successfully | browser acceptance check |
 
 ## Browser acceptance checks
 
 | Behavior | Steps | Expected result |
 |---|---|---|
 | New chat clears the conversation and resets the explanation level | Choose Advanced, send a message and wait for the reply, then select New chat. Send a follow-up message and inspect its `/chat` request payload. | The conversation display is empty after New chat, the explanation picker shows Intermediate, and the follow-up request has the Intermediate system instruction and only the follow-up user message, with no messages from the prior conversation. |
+| Plain-text rendering and keyboard input | Type `<i>hi</i>` and press Enter. In another message, press Shift+Enter between two lines, confirm the line break appears in the textarea, then submit with Send. | The first message appears literally as `<i>hi</i>` without italic formatting. Enter sends the current message. Shift+Enter inserts a newline without sending; the submitted message contains both lines. |
+| Busy request state | Send a message while the chat request is pending, and inspect the status and buttons before the reply arrives and again after it completes. | While pending, the status says `Working...` and Send and New chat are disabled. After completion, both buttons are enabled and the status says `Ready.` |
+| Error handling and recovery | Stop Ollama, send a message, and wait for the request to fail. Then restart Ollama and send the message again. | A readable error appears. The failed message and any reply do not appear in the conversation, and the message remains available in the input for retry. Sending works after Ollama restarts, and the successful exchange appears in the conversation. |
 
 ## Sabotage log
 
