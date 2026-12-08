@@ -244,7 +244,7 @@ Don't write any code and don't change any files.
 - First prompt: Add the explanation-level picker. In [static/index.html](D:/Docs/Kat Docs/Education/SCC/SCC-GIT/CIS282/agentic-ai/chat-web/static/index.html), add a labeled select with Beginner, Intermediate, and Advanced options; select Intermediate by default.  In static/style.css, match the explanation-level picker's style to match the model picker.  Keep the model picker and existing message controls.
 - Turns: 1 · New chat: yes
 - I checked: checked that the labeled explanation-level picker with Beginner, Intermediate, and Advanced options were added and styled to match the model picker. The focused homepage test and full pytest suite passed (12 tests).
-- Next time: I will read over my checks first because the agent made a change to it that I didn't ask it to
+- Next time: I will read over my checks first because the agent made a change to it that I didn't ask it to. I should add to my rules for the agent not to make changes to the plan without me asking it to.
 
 ## 2026-12-5 - Send the Selected Level with Each Chat Request
 - Branch: addon

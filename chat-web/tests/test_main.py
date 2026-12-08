@@ -228,3 +228,18 @@ def test_homepage_serves_chat_page_and_controls(client):
     assert 'id="new-chat-button"' in response.text
     assert 'id="status"' in response.text
     assert 'id="error"' in response.text
+
+def test_homepage_includes_explanation_level_control(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert 'id="explanation-level-select"' in response.text
+    assert '<label for="explanation-level-select">Explanation level</label>' in response.text
+
+def test_explanation_level_defaults_to_intermediate(client):
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert '<option value="beginner">Beginner</option>' in response.text
+    assert '<option value="intermediate" selected>Intermediate</option>' in response.text
+    assert '<option value="advanced">Advanced</option>' in response.text    

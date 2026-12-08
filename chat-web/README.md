@@ -1,6 +1,6 @@
 ## chat-web - Kathleen Anderson, CIS 282
 
-- Details: FastAPI application that accepts a message and returns the message and character length of message
+- Details: FastAPI application that accepts chat message and returns responses from Ollama. Users can select a model and choose a response level of Beginner, Intermediate or Advanced.  The selected level is sent with each chat request so the response coresponds to their selected response level.
 - To Run App: uvicorn main:app --reload
 - Run the tests: python -m pytest
 - Then open http://127.0.0.1:8000/ for the chat page.

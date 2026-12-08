@@ -35,6 +35,7 @@ Test bench: http://127.0.0.1:8000/docs
 - Verify that changes or additions work correctly before marking a task complete.
 - Verify that existing routes continue working when adding new functionality.
 - Read AGENTS.md and any referenced project documentation before making code changes.
+- Do not modify docs/addon-plan.md unless I explicitly ask. 
 
 ## Design
 - Follow docs/design.md for every style change. Use its CSS variables; don't invent new colors or sizes.
